@@ -1,0 +1,28 @@
+# Extreme Weather AI Lab: every library used in the course (Python 3.12).
+# Download a wheelhouse for the students' system with, for example (Windows):
+#   uvx pip download -r requirements-offline.txt -d wheelhouse --only-binary=:all: --platform win_amd64 --python-version 3.12 --implementation cp
+# Linux: --platform manylinux_2_28_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64
+# macOS (Apple silicon): --platform macosx_14_0_arm64 --platform macosx_11_0_arm64, and replace xgboost-cpu by xgboost
+numpy
+pandas
+matplotlib
+requests
+python-dotenv
+pyyaml
+xarray
+netcdf4
+pyarrow
+cdsapi
+dask
+zarr
+scikit-learn
+xgboost-cpu
+onnx
+onnxruntime
+skl2onnx
+onnxmltools
+pydantic
+pytest
+ruff
+pre-commit
+commitizen

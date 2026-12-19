@@ -73,6 +73,42 @@ Every lesson has a goal, an explanation, numbered steps with code to copy, a tip
 5. To continue on another computer, use **Copy progress code** at the bottom of the page and
    **Load code** on the other computer.
 
+### Limited internet mode
+
+For classes where students have little or no internet and install everything from downloaded files,
+switch **Internet: Limitada / Limited** in the top bar. The page then:
+
+- Shows **Your offline kit**: what to download once on a connected computer and carry on a USB drive, with sizes
+  for the chosen system, the exact download commands, the list of libraries and the USB folder layout. Students
+  tick each item as it's ready.
+- Adds a **Limited internet** box to the 18 lessons that normally need a connection. It covers installing Git,
+  uv and Python from files, using a **wheelhouse** (a folder of package files) with uv offline, sharing
+  repositories as **Git bundles** on a USB drive, local pre-commit hooks, downloads that resume, and delivering
+  the model on a USB drive.
+- Tags the remaining steps: **needs internet**, **from your wheelhouse: package list**, or
+  **works without internet**.
+- Asks for the wheelhouse folder (default `C:\wheelhouse`, or `~/wheelhouse` on macOS/Linux). Every command uses
+  that path.
+- On Windows and Linux, installs `xgboost-cpu` instead of `xgboost`: same `import xgboost`, without
+  about 45 MB (Windows) to 235 MB (Linux) of GPU code.
+
+Measured offline kit for Python 3.12 (December 2026):
+
+| System | Wheelhouse (86 packages) | Whole required kit |
+| --- | --- | --- |
+| Windows | 186 MB | about 294 MB |
+| macOS (Apple silicon) | 177 MB | about 240 MB + Xcode command line tools |
+| Linux x86-64 | 225 MB | about 280 MB |
+
+The teacher's package list is in [docs/course/offline/requirements-offline.txt](docs/course/offline/requirements-offline.txt).
+The offline workflow was tested end to end in a clean project:
+- uv from its downloaded file and Python from a local copy of uv's Python download
+- `uv add` of every course library with uv's network switched off
+- `uv sync --locked`
+- re-locking against PyPI once back online
+- pre-commit with local hooks
+
+
 A lesson can be linked directly with `#<module>-<level>`, for example
 <https://adrianhdezm.github.io/learning-ai/course/#train-advanced>. Module ids: `repo`, `git`, `uv`,
 `env`, `logic`, `arch`, `libs`, `data`, `train`, `test`, `deliver`.
@@ -94,6 +130,8 @@ docs/
     ├── index.html      # page structure
     ├── styles.css      # light and dark themes
     ├── content.js      # all lesson text, English and Spanish
+    ├── offline.js      # limited-internet mode: offline kit and offline lesson steps
+    ├── offline/requirements-offline.txt   # libraries for the offline wheelhouse
     ├── app.js          # rendering, visuals, quizzes, saved progress, defaults (ES + Windows)
     └── README.md       # how to edit the course
 ```

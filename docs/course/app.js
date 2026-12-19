@@ -27,7 +27,13 @@
       lessons: "lessons completed", quizzes: "checks answered correctly", modules: "modules finished",
       saved: "Progress code copied", loaded: "Progress loaded", invalid: "That code is not valid", cleared: "Progress deleted",
       levelOf: "level", done4: "done", detection: "detection", falseAlarm: "false alarm", miss: "miss (escape)",
-      codePlaceholder: "Paste a progress code here", sample: "Sample values for illustration."
+      codePlaceholder: "Paste a progress code here", sample: "Sample values for illustration.",
+      net: "Internet", online: "Good", limited: "Limited",
+      whLabel: "Wheelhouse folder (the downloaded packages)", whHint: "Where you copy the packages from your offline kit. Use the same path on every computer of the class.",
+      kitTitle: "Your offline kit", kitLead: "Limited internet mode. Download these files once on a computer with a good connection (a school lab, a library, the teacher's laptop), copy them to a USB drive and install everything without internet. Each lesson now shows its offline steps first.",
+      kitTotal: "Required download for", kitReady: "ready", kitPrep: "Prepare the kit on a connected computer", kitLayout: "USB drive layout",
+      optional: "optional", sizeVaries: "size varies", offTitle: "With limited internet", offNormal: "Steps with a good connection",
+      needNet: "needs internet", fromWh: "from your wheelhouse", worksOff: "This lesson works without internet.", limitedOn: "Limited internet mode: your offline kit is below the title"
     },
     es: {
       progress: "Progreso", heroTitle: "Construye una IA que detecte el tiempo extremo",
@@ -48,7 +54,13 @@
       lessons: "lecciones completadas", quizzes: "preguntas acertadas", modules: "módulos terminados",
       saved: "Código de progreso copiado", loaded: "Progreso cargado", invalid: "Ese código no es válido", cleared: "Progreso borrado",
       levelOf: "nivel", done4: "hecho", detection: "detección", falseAlarm: "falsa alarma", miss: "escape (no detectado)",
-      codePlaceholder: "Pega aquí un código de progreso", sample: "Valores de muestra, solo ilustrativos."
+      codePlaceholder: "Pega aquí un código de progreso", sample: "Valores de muestra, solo ilustrativos.",
+      net: "Internet", online: "Buena", limited: "Limitada",
+      whLabel: "Carpeta wheelhouse (los paquetes descargados)", whHint: "Donde copias los paquetes de tu kit sin conexión. Usa la misma ruta en todas las computadoras de la clase.",
+      kitTitle: "Tu kit sin conexión", kitLead: "Modo de internet limitado. Descarga estos archivos una vez en una computadora con buena conexión (un laboratorio, una biblioteca, la laptop del docente), cópialos a una memoria USB e instala todo sin internet. Cada lección muestra ahora primero sus pasos sin conexión.",
+      kitTotal: "Descarga necesaria para", kitReady: "listos", kitPrep: "Prepara el kit en una computadora con conexión", kitLayout: "Estructura de la memoria USB",
+      optional: "opcional", sizeVaries: "tamaño variable", offTitle: "Con internet limitado", offNormal: "Pasos con buena conexión",
+      needNet: "necesita internet", fromWh: "desde tu wheelhouse", worksOff: "Esta lección funciona sin internet.", limitedOn: "Modo de internet limitado: tu kit sin conexión está debajo del título"
     }
   };
 
@@ -56,7 +68,8 @@
   const BASES = { win: ["$HOME\\Projects", "C:\\dev", "D:\\code"], mac: ["~/Projects", "~/Documents/code", "~/Desktop"], linux: ["~/projects", "~/code", "/workspace"] };
   let S;
   // Defaults for a first visit: Spanish and Windows. A student's own choice is saved and wins afterwards.
-  const defaults = () => ({ lang: "es", os: "win", base: BASES.win[0], proj: "extreme-weather-ai", mod: "repo", lvl: "basic", done: {}, quiz: {} });
+  const WH_DEF = { win: "C:\\wheelhouse", mac: "~/wheelhouse", linux: "~/wheelhouse" };
+  const defaults = () => ({ lang: "es", os: "win", base: BASES.win[0], proj: "extreme-weather-ai", mod: "repo", lvl: "basic", net: "online", wh: WH_DEF.win, done: {}, quiz: {}, kit: {} });
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage unavailable: still works this session */ } };
   const t = (k) => UI[S.lang][k] ?? UI.en[k] ?? k;
@@ -76,7 +89,28 @@
     if (p.startsWith("~/")) return `~/"${p.slice(2)}"`;
     return `"${p}"`;
   };
-  const tok = (s) => String(s).replaceAll("{{PATH}}", quoted()).replaceAll("{{PROJ}}", S.proj).replaceAll("{{PKG}}", PKG()).replaceAll("{{BASE}}", S.base);
+  const USB = { win: "E:", mac: "/Volumes/USB", linux: "/media/$USER/USB" };
+  const UVZIP = { win: "uv-x86_64-pc-windows-msvc.zip", mac: "uv-aarch64-apple-darwin.tar.gz", linux: "uv-x86_64-unknown-linux-gnu.tar.gz" };
+  const PLAT = { win: "--platform win_amd64", mac: "--platform macosx_14_0_arm64 --platform macosx_11_0_arm64", linux: "--platform manylinux_2_28_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64" };
+  const whQ = () => {
+    const w = (S.wh || "").trim() || WH_DEF[S.os];
+    return S.os === "win" ? `"${w}"` : `"${w.replace(/^~(?=\/|$)/, "$HOME")}"`;
+  };
+  const tok = (s) => String(s).replaceAll("{{PATH}}", quoted()).replaceAll("{{PROJ}}", S.proj).replaceAll("{{PKG}}", PKG()).replaceAll("{{BASE}}", S.base)
+    .replaceAll("{{WH}}", whQ()).replaceAll("{{USB}}", USB[S.os]).replaceAll("{{UVZIP}}", UVZIP[S.os]).replaceAll("{{PLAT}}", PLAT[S.os])
+    .replaceAll("{{XGB}}", S.os === "mac" ? "xgboost" : "xgboost-cpu");
+  const OFF = window.OFFLINE;
+  const limited = () => S.net === "limited";
+  /* In limited mode, xgboost-cpu replaces xgboost on Windows and Linux (saves about 45 MB on Windows and 235 MB on Linux of GPU code; same `import xgboost`). */
+  const offRewrite = (code) => (limited() && S.os !== "mac" ? code.replace(/^(\s*uv add\b.*)$/gm, (l) => l.replace(/\bxgboost\b(?!-)/g, "xgboost-cpu")) : code);
+  const NET_CMD = /(^|[\s;(])(winget|curl(\.exe)?|irm|brew|uvx|xcode-select --install|wsl --install|gh (auth|repo|pr|release)|git (push|pull|fetch|clone)|docker (build|pull)|apt(-get)? (update|install)|dnf install|pre-commit (autoupdate|run)|uv python install)(?=\s|$)/m;
+  const NET_PY = /requests\.get\(|\.retrieve\(/;
+  const needsNet = (code) => NET_CMD.test(code) || NET_PY.test(code);
+  const pkgsOf = (code) => code.split("\n").filter((l) => /^\s*uv add\b/.test(l)).flatMap((l) => {
+    const w = l.replace(/#.*/, "").trim().split(/\s+/).slice(2), out = [];
+    for (let i = 0; i < w.length; i++) { if (w[i] === "--group" || w[i] === "-r") { i++; continue; } if (!w[i].startsWith("-")) out.push(w[i]); }
+    return out;
+  });
   const pick = (c) => (typeof c === "string" ? c : c[S.os] ?? (S.os !== "win" ? c.unix : undefined) ?? c.unix ?? c.win);
   const SHELL = { win: "PowerShell", mac: "Terminal · zsh", linux: "Terminal · bash" };
 
@@ -353,7 +387,8 @@
     $("langEn").setAttribute("aria-pressed", S.lang === "en");
     $("langEs").setAttribute("aria-pressed", S.lang === "es");
     document.querySelectorAll("#osSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.os === S.os));
-    $("baseIn").value = S.base; $("projIn").value = S.proj;
+    $("baseIn").value = S.base; $("projIn").value = S.proj; $("whIn").value = S.wh;
+    document.querySelectorAll("#netSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.net === S.net));
     $("presets").innerHTML = BASES[S.os].map((p) => `<button type="button" data-base="${esc(p)}">${esc(p)}</button>`).join("");
     $("radar").innerHTML = radar();
   }
@@ -376,9 +411,36 @@
 
   const hl = (code) => esc(code).split("\n").map((ln) => ln.replace(/(^|\s)(#.*)$/, '$1<span class="c">$2</span>')).join("\n");
   function codeBlock(s, i) {
-    const raw = tok(pick(s.code));
+    const src = pick(s.code);
+    const raw = offRewrite(tok(src === "@requirements" ? OFF.requirements : src));
     const label = s.k === "sh" ? SHELL[S.os] : s.k === "py" ? "Python" : s.k === "text" ? t("text") : `${t("file")} · ${tok(s.k)}`;
     return `<div class="code"><div class="bar"><span>${esc(label)}</span><button type="button" data-copy="${i}">${esc(t("copy"))}</button></div><pre><code id="code${i}">${hl(raw)}</code></pre></div>`;
+  }
+
+  const stepList = (steps, pre, tags) => `<ol class="steps">${steps.map((s, i) => `<li><div><p>${esc(tok(L(s.t)))}${tags ? tags(s) : ""}</p>${s.code ? codeBlock(s, pre + i) : ""}</div></li>`).join("")}</ol>`;
+  function stepsHTML(x, key) {
+    if (!limited()) return `<h3>${esc(t("steps"))}</h3>${stepList(x.steps, "", null)}`;
+    const off = OFF.lessons[key];
+    const flags = x.steps.map((s) => { const c = s.code ? offRewrite(tok(pick(s.code))) : ""; return { net: needsNet(c), pk: pkgsOf(c) }; });
+    const tags = (s) => { const f = flags[x.steps.indexOf(s)]; return (f.net ? ` <span class="tag net">${esc(t("needNet"))}</span>` : "") + (f.pk.length ? ` <span class="tag wh">${esc(t("fromWh"))}: ${esc(f.pk.join(", "))}</span>` : ""); };
+    const box = off ? `<div class="offbox"><h3>${icon("db", 22, "currentColor")} ${esc(t("offTitle"))}</h3><p>${esc(tok(L(off.note)))}</p>${off.steps.length ? stepList(off.steps, "o", null) : ""}</div>`
+      : flags.some((f) => f.net) ? "" : `<p class="tag ok big">${esc(t("worksOff"))}</p>`;
+    return `${box}<h3>${esc(t(off ? "offNormal" : "steps"))}</h3>${stepList(x.steps, "", tags)}`;
+  }
+
+  function renderKit() {
+    const on = limited();
+    $("kit").hidden = !on; $("whRow").hidden = !on;
+    if (!on) return;
+    const K = OFF.kit, mbs = K.map((k) => k.mb[S.os]), max = Math.max(...mbs.map((v) => v || 0));
+    const total = K.reduce((a, k) => a + (k.opt ? 0 : k.mb[S.os] || 0), 0);
+    const ready = K.filter((k) => S.kit[k.id]).length;
+    $("kitList").innerHTML = K.map((k) => {
+      const mb = k.mb[S.os], what = k.what.en ? k.what : k.what[S.os];
+      return `<label class="kitrow"><input type="checkbox" data-kit="${k.id}" ${S.kit[k.id] ? "checked" : ""}><span><b>${esc(L(k.title))}</b>${k.opt ? ` <span class="mut">(${esc(t("optional"))})</span>` : ""}<br><span class="mut small">${esc(tok(L(what)))}</span></span><span class="kb"><span class="track"><i style="left:0;width:${mb ? Math.max(3, (mb / max) * 100) : 0}%"></i></span><b class="small">${mb ? `${mb <= 1 ? "< 1" : mb} MB` : esc(t("sizeVaries"))}</b></span></label>`;
+    }).join("");
+    $("kitSum").textContent = `${t("kitTotal")} ${({ win: "Windows", mac: "macOS", linux: "Linux" })[S.os]}: ≈ ${total} MB · ${ready}/${K.length} ${t("kitReady")}`;
+    $("kitCode").innerHTML = `<h4>${esc(t("kitPrep"))}</h4>${codeBlock({ k: "sh", code: OFF.prepare }, "kp")}${codeBlock({ k: "requirements-offline.txt", code: "@requirements" }, "kr")}<h4>${esc(t("kitLayout"))}</h4>${codeBlock({ k: "text", code: OFF.layout }, "kl")}`;
   }
 
   let cleanup = null, lastVk = "";
@@ -398,8 +460,7 @@
       <div class="card" role="tabpanel">
         <p class="goal">${esc(tok(L(x.goal)))}</p>
         <p class="learn">${esc(tok(L(x.learn)))}</p>
-        <h3>${esc(t("steps"))}</h3>
-        <ol class="steps">${x.steps.map((s, i) => `<li><div><p>${esc(tok(L(s.t)))}</p>${codeBlock(s, i)}</div></li>`).join("")}</ol>
+        ${stepsHTML(x, key)}
         <div class="tip">${icon("bolt", 22, "var(--rain)")}<p><b>${esc(t("tip"))}.</b> ${esc(tok(L(x.tip)))}</p></div>
         <div class="quiz"><h4>${esc(t("check"))}: ${esc(tok(L(x.quiz.q)))}</h4>
           <div class="opts">${x.quiz.a.map((a, i) => `<button type="button" data-ans="${i}" class="${qa === undefined ? "" : i === x.quiz.ok && qa === i ? "right" : i === qa ? "wrong" : ""}">${esc(tok(L(a)))}</button>`).join("")}</div>
@@ -421,7 +482,7 @@
     $("main").dataset.flat = JSON.stringify(flat);
   }
 
-  function renderAll() { applyUI(); setPath(); renderBrief(); renderRoute(); renderLesson(); }
+  function renderAll() { applyUI(); setPath(); renderKit(); renderBrief(); renderRoute(); renderLesson(); }
   const refresh = () => { save(); renderRoute(); renderLesson(); };
 
   function go(mod, lvl, scroll) {
@@ -450,7 +511,8 @@
     $("osSeg").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-os]"); if (!b) return;
       const wasPreset = Object.values(BASES).flat().includes(S.base);
-      S.os = b.dataset.os; if (wasPreset) S.base = BASES[S.os][0];
+      const whDefault = Object.values(WH_DEF).includes(S.wh);
+      S.os = b.dataset.os; if (wasPreset) S.base = BASES[S.os][0]; if (whDefault) S.wh = WH_DEF[S.os];
       save(); renderAll();
     });
     $("presets").addEventListener("click", (e) => { const b = e.target.closest("button[data-base]"); if (!b) return; S.base = b.dataset.base; $("baseIn").value = S.base; setPath(); refresh(); });
@@ -461,6 +523,13 @@
       S.proj = v || "extreme-weather-ai"; setPath(); refresh();
     });
     $("setup").addEventListener("submit", (e) => { e.preventDefault(); go(S.mod, S.lvl, true); });
+    $("netSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-net]"); if (!b || b.dataset.net === S.net) return;
+      S.net = b.dataset.net; save(); renderAll();
+      if (limited()) toast(t("limitedOn"));
+    });
+    $("whIn").addEventListener("input", (e) => { S.wh = e.target.value; save(); renderKit(); renderLesson(); });
+    $("kitList").addEventListener("change", (e) => { const c = e.target.closest("[data-kit]"); if (!c) return; S.kit[c.dataset.kit] = c.checked; save(); renderKit(); });
 
     document.addEventListener("click", (e) => {
       const g = e.target.closest("[data-go]");
@@ -481,7 +550,7 @@
     addEventListener("hashchange", () => { if (fromHash()) refresh(); });
 
     $("copyCode").addEventListener("click", async () => {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, done: S.done, quiz: S.quiz, os: S.os, base: S.base, proj: S.proj }))));
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, done: S.done, quiz: S.quiz, os: S.os, base: S.base, proj: S.proj, net: S.net, wh: S.wh, kit: S.kit }))));
       $("codeBox").value = code;
       if (await copyText(code)) toast(t("saved"));
     });
@@ -489,7 +558,7 @@
       try {
         const d = JSON.parse(decodeURIComponent(escape(atob($("codeBox").value.trim()))));
         if (d.v !== 1 || typeof d.done !== "object") throw 0;
-        Object.assign(S, { done: d.done || {}, quiz: d.quiz || {}, os: d.os || S.os, base: d.base ?? S.base, proj: d.proj || S.proj });
+        Object.assign(S, { done: d.done || {}, quiz: d.quiz || {}, os: d.os || S.os, base: d.base ?? S.base, proj: d.proj || S.proj, net: d.net || S.net, wh: d.wh ?? S.wh, kit: d.kit || S.kit });
         save(); renderAll(); toast(t("loaded"));
       } catch { toast(t("invalid")); }
     });
@@ -505,7 +574,7 @@
   /* ---------- boot ---------- */
   function start(hotData) {
     S = Object.assign(defaults(), load(), hotData && hotData.S ? hotData.S : {});
-    S.done ||= {}; S.quiz ||= {};
+    S.done ||= {}; S.quiz ||= {}; S.kit ||= {};
     fromHash();
     bind();
     renderAll();

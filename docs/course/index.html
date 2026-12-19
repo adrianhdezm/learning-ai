@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extreme Weather AI Lab</title>
-<meta name="claude:search" content="An interactive, bilingual (English/Spanish) course that guides students step by step through building an AI system that detects extreme weather events: Git repository, conventional commits and branches, uv for Python, environment setup, problem framing, architecture (U-Net, Random Forest, XGBoost), libraries, data sources, training with a strict split, testing with detections, misses and false alarms, and delivering an ONNX model with a model card. Each topic has basic, intermediate, advanced and expert levels with animated diagrams, OS-specific commands, quizzes and progress saved in the browser. Similar to a coding bootcamp syllabus or an interactive tutorial.">
+<meta name="claude:search" content="An interactive, bilingual (English/Spanish) course that guides students step by step through building an AI system that detects extreme weather events: Git repository, conventional commits and branches, uv for Python, environment setup, problem framing, architecture (U-Net, Random Forest, XGBoost), libraries, data sources, training with a strict split, testing with detections, misses and false alarms, and delivering an ONNX model with a model card. Each topic has basic, intermediate, advanced and expert levels with animated diagrams, OS-specific commands, quizzes and progress saved in the browser. A limited-internet mode adds an offline download kit and offline steps for lessons that need a connection. Similar to a coding bootcamp syllabus or an interactive tutorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -19,6 +19,12 @@
       <span>Extreme Weather AI Lab</span>
     </a>
     <div class="pill" title="Progress"><span data-i="progress">Progreso</span> <span class="meter"><i id="meterBar"></i></span> <b id="meterTxt">0/44</b></div>
+    <div class="netbox"><span class="small" data-i="net" id="netLbl">Internet</span>
+      <div class="seg" role="group" aria-labelledby="netLbl" id="netSeg">
+        <button type="button" data-net="online" aria-pressed="true" data-i="online">Buena</button>
+        <button type="button" data-net="limited" aria-pressed="false" data-i="limited">Limitada</button>
+      </div>
+    </div>
     <div class="seg" role="group" aria-label="Language / Idioma">
       <button id="langEn" type="button" aria-pressed="false">EN</button>
       <button id="langEs" type="button" aria-pressed="true">ES</button>
@@ -52,6 +58,11 @@
             <p class="hint" data-i="projHint">Minúsculas, números y guiones.</p>
           </div>
         </div>
+        <div id="whRow" hidden>
+          <label for="whIn" data-i="whLabel">Carpeta wheelhouse (los paquetes descargados)</label>
+          <input type="text" id="whIn" spellcheck="false">
+          <p class="hint" data-i="whHint">Donde copias los paquetes de tu kit sin conexión. Usa la misma ruta en todas las computadoras de la clase.</p>
+        </div>
         <div>
           <label data-i="pathLabel">Tu proyecto vivirá en</label>
           <div class="pathout" id="pathOut"></div>
@@ -65,6 +76,20 @@
     <div>
       <div id="radar"></div>
       <p class="radar-cap" data-i="radarCap">Ilustración: una máscara de aviso de U-Net (contornos blancos) sobre un campo de lluvia extrema. Todo resultado cuenta: detecciones, escapes y falsas alarmas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band kit" id="kit" hidden>
+  <div class="wrap">
+    <h2 data-i="kitTitle">Tu kit sin conexión</h2>
+    <p class="mut" data-i="kitLead"></p>
+    <div class="kitgrid">
+      <div>
+        <div class="rows" id="kitList"></div>
+        <p class="kitsum" id="kitSum"></p>
+      </div>
+      <div id="kitCode"></div>
     </div>
   </div>
 </section>
@@ -119,6 +144,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="content.js"></script>
+<script src="offline.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
