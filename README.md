@@ -1,11 +1,129 @@
 # learning-ai
 
-Learning materials for AI projects.
+Learning materials for AI projects. The first one is **Extreme Weather AI Lab**, an interactive course
+in English and Spanish.
 
-## Courses
+**▶ Open the course: <https://adrianhdezm.github.io/learning-ai/course/>**
 
-- [Extreme Weather AI Lab](docs/course/) — an interactive, bilingual (EN/ES) step-by-step course for
-  building an AI that detects extreme weather events: Git and conventional commits, uv, environment,
-  problem framing, architecture (U-Net, Random Forest, XGBoost), data sources, training with a strict
-  split, testing (detections, misses, false alarms) and delivery with ModelManager and a model card.
-  Open `docs/course/index.html` in a browser.
+It runs in the browser. Students need no account and no installation to read it, and their progress is saved in
+their own browser. It opens **in Spanish with Windows (PowerShell) commands** by default; English, macOS and Linux
+are one click away.
+
+## Extreme Weather AI Lab
+
+Students build, step by step, a Python project that **detects extreme weather events** (heavy rain,
+heatwaves, strong gusts) from historical data, and deliver a tested model with its model card.
+
+### The project brief: the AI's role
+
+| # | Deliverable | Taught in modules |
+| --- | --- | --- |
+| 1 | Build the **historical base of labelled extreme events**. Without it, the model learns normal weather and fails exactly in the extreme. | Understand the problem · Options to get data |
+| 2 | Define the **architecture and why**: CNN / U-Net for maps, Random Forest or XGBoost for point prediction. Train with a **strict split** between training, validation and test. | Project architecture · Train with a strict split |
+| 3 | Deliver the exported model (**.onnx or .h5**) through **ModelManager** with its card: version, data used, epochs and metrics, with extreme events reported separately and the count of **detections, misses and false alarms**. | Test the results · Deliver with ModelManager |
+
+### What students produce
+
+By the end they have a repository named `extreme-weather-ai` (or their chosen name) with this structure:
+
+```text
+extreme-weather-ai/
+├── pyproject.toml · uv.lock · .python-version   # managed with uv
+├── configs/default.yaml        # location, years, label rule, split, model params
+├── data/raw/ · data/processed/ # not in Git; rebuilt by the download script
+├── models/rain-xgb/1.0.0/      # model.onnx + card.json, written by ModelManager
+├── src/extreme_weather_ai/
+│   ├── cli.py                  # ewai download | label | train | evaluate | export
+│   ├── data/                   # download.py (Open-Meteo, ERA5), labels.py, split.py
+│   ├── features.py             # lagged, leak-free features
+│   ├── models/                 # tabular.py (RF / XGBoost), unet.py (PyTorch)
+│   ├── evaluation/             # metrics.py (POD, FAR, CSI), report.py
+│   └── registry/model_manager.py
+└── tests/                      # pytest: metrics, split, labels, ModelManager, ONNX export
+```
+
+### Course map: 11 modules × 4 levels
+
+Each module has a **Basic**, **Intermediate**, **Advanced** and **Expert** lesson (44 in total).
+
+| Module | Basic | Intermediate | Advanced | Expert |
+| --- | --- | --- | --- | --- |
+| Create the repository | `git init`, first commit | GitHub remote, `.gitignore` | rulesets, PR template, CODEOWNERS | Git LFS, DVC, pre-commit |
+| Git, branches & conventional commits | `feat:`, `fix:`, `docs:` … | feature branches, pull requests | rebase, conflicts, breaking changes | Commitizen, SemVer tags, `git bisect` |
+| Python projects with uv | `uv init`, `uv add`, `uv run` | Python pinning, dev group, `uv sync` | CLI entry point, dependency groups | CUDA wheels, `--locked` CI, `uv export` |
+| Understand your environment | terminal, paths, PATH | `.venv`, `.env` secrets | CPU/GPU/RAM sizing, seeds | GitHub Actions, Docker, WSL2 |
+| Understand the problem | the 99 % accuracy trap | percentile and duration labels | task framing, data leakage | climate trend, cost–loss, calibration |
+| Project architecture | folder structure | YAML config + CLI | U-Net vs RF/XGBoost, with reasons | model registry, MLflow |
+| Libraries to use | numpy, pandas, matplotlib | requests, xarray, scikit-learn | xgboost, torch | onnx, onnxruntime, dask, pydantic |
+| Options to get data | Open-Meteo Historical API | ERA5 via Copernicus CDS | event catalogues (EM-DAT, NOAA, IBTrACS, ESWD) | units, time zones, quality, data card |
+| Train with a strict split | time blocks 1991–2014 / 2015–2019 / 2020–2024 | features + Random Forest | XGBoost, threshold chosen on validation | U-Net, weighted loss, early stopping |
+| Test the results | POD, FAR, CSI | pytest unit tests | final test report, bootstrap CI | event-based and spatial scores, ONNX regression test |
+| Deliver with ModelManager | model card fields | export to ONNX / .h5 | `ModelManager` with checksums | SemVer, traceability, release, drift |
+
+Every lesson has a goal, an explanation, numbered steps with code to copy, a tip and a quiz.
+
+### How students use it
+
+1. Open <https://adrianhdezm.github.io/learning-ai/course/>. It starts in **Spanish (ES)**; **EN** is at the top right.
+2. It starts with **Windows** (PowerShell) commands; choose **macOS** (zsh) or **Linux** (bash) if needed.
+   Each student's choice is remembered on later visits.
+3. Type the folder where they keep projects (for example `C:\dev` or `~/projects`) and the project name.
+   Every path, command and Python package name in the lessons updates to match.
+4. Follow the route: every module at **Basic** first, then the next level. Mark each lesson as completed.
+5. To continue on another computer, use **Copy progress code** at the bottom of the page and
+   **Load code** on the other computer.
+
+A lesson can be linked directly with `#<module>-<level>`, for example
+<https://adrianhdezm.github.io/learning-ai/course/#train-advanced>. Module ids: `repo`, `git`, `uv`,
+`env`, `logic`, `arch`, `libs`, `data`, `train`, `test`, `deliver`.
+
+### Tested versions
+
+The Python code in the lessons was run end to end with Python 3.12, uv 0.11, pandas 3.1,
+scikit-learn 1.10, xgboost 3.4, onnx 1.24 and onnxruntime 1.32. That covers labelling, the time split,
+features, Random Forest, XGBoost, ONNX export checked against onnxruntime, ModelManager and the pytest
+tests. The PyTorch U-Net and the live Open-Meteo / Copernicus downloads were not run.
+
+## Repository layout
+
+```text
+docs/
+├── index.html          # redirects the site root to course/
+├── .nojekyll           # GitHub Pages serves files as they are
+└── course/
+    ├── index.html      # page structure
+    ├── styles.css      # light and dark themes
+    ├── content.js      # all lesson text, English and Spanish
+    ├── app.js          # rendering, visuals, quizzes, saved progress, defaults (ES + Windows)
+    └── README.md       # how to edit the course
+```
+
+Plain HTML, CSS and JavaScript: no build step, no dependencies.
+
+## Run locally
+
+Windows (PowerShell):
+
+```powershell
+py -m http.server 8000 --directory docs
+```
+
+macOS / Linux:
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Then open <http://localhost:8000/course/>.
+
+## Publishing
+
+GitHub Pages serves the `docs/` folder of `main` (Settings → Pages → Deploy from a branch → `main` → `/docs`).
+Every merge into `main` updates <https://adrianhdezm.github.io/learning-ai/course/> within a few minutes.
+
+## Contributing
+
+- One branch per change, named like `feat/new-lesson` or `fix/typo-es`.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), for example
+  `feat(course): add expert lesson on radar data` or `fix(content): correct ERA5 units in Spanish`.
+- To change lessons, edit `docs/course/content.js`; see [docs/course/README.md](docs/course/README.md).

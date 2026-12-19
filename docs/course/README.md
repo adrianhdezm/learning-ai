@@ -1,5 +1,7 @@
 # Extreme Weather AI Lab — interactive course
 
+**Live course: <https://adrianhdezm.github.io/learning-ai/course/>**
+
 An interactive, bilingual (English / Español) course that guides students step by step
 through building an AI system that detects extreme weather events, based on this brief:
 
@@ -29,7 +31,10 @@ through building an AI system that detects extreme weather events, based on this
 
 Features:
 
-- **OS-aware commands**: choose Windows (PowerShell), macOS (zsh) or Linux (bash); every command changes.
+- **Defaults: Spanish and Windows.** A first visit opens in Spanish with PowerShell commands. Students switch to
+  English, macOS (zsh) or Linux (bash) at the top, and their choice is saved. To change the defaults, edit
+  `defaults()` in `app.js` and the initial texts in `index.html` (`<html lang>` and the `data-i` elements).
+- **OS-aware commands**: every command changes with the chosen system.
 - **Project folder and name**: students type where they keep projects; all paths and the Python package name adapt.
 - **Animated diagrams** for every module, plus two interactive ones (the class-imbalance trap and the
   detections / misses / false alarms threshold).
@@ -52,17 +57,27 @@ and onnxruntime 1.32.
 
 ## Run it locally
 
-```bash
-cd docs/course
-python3 -m http.server 8000
+```powershell
+py -m http.server 8000 --directory docs        # Windows
 ```
 
-Then open <http://localhost:8000>. Opening `index.html` directly from disk also works.
+```bash
+python3 -m http.server 8000 --directory docs   # macOS / Linux
+```
 
-## Publish with GitHub Pages
+Then open <http://localhost:8000/course/>. Opening `index.html` directly from disk also works.
 
-In the repository settings, go to **Pages** and choose **Deploy from a branch**, branch `main`,
-folder `/docs`. The course is then served at `https://<user>.github.io/<repo>/course/`.
+## Published page
+
+GitHub Pages serves the `docs/` folder of `main`:
+
+- Course: <https://adrianhdezm.github.io/learning-ai/course/>
+- Site root <https://adrianhdezm.github.io/learning-ai/> redirects to the course (`docs/index.html`).
+- Direct link to a lesson: `#<module>-<level>`, for example
+  <https://adrianhdezm.github.io/learning-ai/course/#logic-basic>.
+
+Every merge into `main` republishes the page within a few minutes. Check a change locally before merging:
+students' saved progress depends on the module ids staying the same.
 
 ## Editing content
 

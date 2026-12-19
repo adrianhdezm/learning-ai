@@ -53,16 +53,10 @@
   };
 
   /* ---------- state ---------- */
-  const guessOS = () => {
-    const p = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "").toLowerCase();
-    return p.includes("win") ? "win" : p.includes("mac") || p.includes("iphone") || p.includes("ipad") ? "mac" : "linux";
-  };
   const BASES = { win: ["$HOME\\Projects", "C:\\dev", "D:\\code"], mac: ["~/Projects", "~/Documents/code", "~/Desktop"], linux: ["~/projects", "~/code", "/workspace"] };
   let S;
-  const defaults = () => {
-    const os = guessOS();
-    return { lang: (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en", os, base: BASES[os][0], proj: "extreme-weather-ai", mod: "repo", lvl: "basic", done: {}, quiz: {} };
-  };
+  // Defaults for a first visit: Spanish and Windows. A student's own choice is saved and wins afterwards.
+  const defaults = () => ({ lang: "es", os: "win", base: BASES.win[0], proj: "extreme-weather-ai", mod: "repo", lvl: "basic", done: {}, quiz: {} });
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage unavailable: still works this session */ } };
   const t = (k) => UI[S.lang][k] ?? UI.en[k] ?? k;
