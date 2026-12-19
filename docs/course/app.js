@@ -17,7 +17,7 @@
       start: "Start where you left off", radarCap: "Illustration: a U-Net warning mask (white outlines) over an extreme rainfall field. Every outcome counts: detections, misses and false alarms.",
       briefTitle: "The AI's role in this project", briefLead: "Three deliverables. The modules under each one teach you how to produce it.",
       routeTitle: "Your route", routeLead: "Four stages that follow the project. Each module has 4 levels: do every module at Basic first, then come back for the next level.",
-      setupTitle: "Your setup", save: "Save", setupSaved: "Setup saved", resumeStart: "Start here", resumeCont: "Continue where you left off", go: "Start", cont: "Continue",
+      setupTitle: "Your setup", save: "Save", saveStart: "Save and start", setupSaved: "Setup saved", resumeStart: "Start here", resumeCont: "Continue where you left off", go: "Start", cont: "Continue",
       netQ: "How is your internet connection?", onlineHint: "I install everything from the internet", limitedHint: "I download once and use a USB kit", limitedBadge: "Limited internet",
       modulesBtn: "Modules", close: "Close", moduleN: "Module {n} of 11", deliverable: "Deliverable",
       stTools: "Set up your tools", stToolsText: "Repository, Git, uv, your computer and the libraries: the workshop that every later step uses.",
@@ -49,7 +49,7 @@
       start: "Continúa donde lo dejaste", radarCap: "Ilustración: una máscara de aviso de U-Net (contornos blancos) sobre un campo de lluvia extrema. Todo resultado cuenta: detecciones, escapes y falsas alarmas.",
       briefTitle: "El rol de la IA en este proyecto", briefLead: "Tres entregables. Los módulos de cada uno te enseñan a producirlo.",
       routeTitle: "Tu ruta", routeLead: "Cuatro etapas que siguen el proyecto. Cada módulo tiene 4 niveles: haz primero todos los módulos en Básico y vuelve después por el siguiente nivel.",
-      setupTitle: "Tu configuración", save: "Guardar", setupSaved: "Configuración guardada", resumeStart: "Empieza por aquí", resumeCont: "Sigue donde lo dejaste", go: "Empezar", cont: "Continuar",
+      setupTitle: "Tu configuración", save: "Guardar", saveStart: "Guardar y empezar", setupSaved: "Configuración guardada", resumeStart: "Empieza por aquí", resumeCont: "Sigue donde lo dejaste", go: "Empezar", cont: "Continuar",
       netQ: "¿Cómo es tu conexión a internet?", onlineHint: "Instalo todo desde internet", limitedHint: "Descargo una vez y uso un kit USB", limitedBadge: "Internet limitada",
       modulesBtn: "Módulos", close: "Cerrar", moduleN: "Módulo {n} de 11", deliverable: "Entregable",
       stTools: "Prepara tus herramientas", stToolsText: "Repositorio, Git, uv, tu computadora y las librerías: el taller que usa cada paso siguiente.",
@@ -473,6 +473,7 @@
       <div class="rr"><span class="ic">${icon(m.icon, 24)}</span><span class="rt"><b>${esc(L(m.title))}</b><span class="small">${esc(t(S.lvl))} · ${esc(modNum(m.id))}</span></span></div>
       <div class="rbar"><span class="meter"><i style="width:${(d / 44) * 100}%"></i></span><span class="small">${d}/44</span></div>
       <button class="btn primary" type="button" data-resume>${esc(t(fresh ? "go" : "cont"))} →</button>`;
+    $("goBtn").textContent = t(S.setupSeen ? "save" : "saveStart");
     const os = ({ win: "Windows", mac: "macOS", linux: "Linux" })[S.os];
     $("setupSum").textContent = `${os} · ${fullPath()} · Internet: ${t(limited() ? "limited" : "online")}`;
     $("lbarTxt").innerHTML = `<b>${esc(L(m.title))}</b><span>${esc(modNum(m.id))} · ${esc(t(S.lvl))}${limited() ? ` · <em class="netbadge">${esc(t("limitedBadge"))}</em>` : ""}</span>`;
@@ -625,7 +626,12 @@
       if (v !== e.target.value) e.target.value = v;
       S.proj = v || "extreme-weather-ai"; setPath(); refresh();
     });
-    $("setup").addEventListener("submit", (e) => { e.preventDefault(); S.setupSeen = true; save(); $("setupBox").open = false; toast(t("setupSaved")); renderResume(); });
+    $("setup").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const first = !S.setupSeen;
+      S.setupSeen = true; save(); $("setupBox").open = false; renderResume();
+      if (first) go(S.mod, S.lvl, true); else toast(t("setupSaved"));
+    });
     $("setupBox").addEventListener("toggle", () => { if (!$("setupBox").open && !S.setupSeen) { S.setupSeen = true; save(); } });
     document.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-net]"); if (!b || b.dataset.net === S.net) return;

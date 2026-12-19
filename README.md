@@ -65,13 +65,16 @@ Every lesson has a goal, an explanation, numbered steps with code to copy, a tip
 ### How students use it
 
 1. Open <https://adrianhdezm.github.io/learning-ai/course/>. It starts in **Spanish (ES)**; **EN** is at the top right.
-2. On the first visit the **Tu configuración / Your setup** panel is open:
+2. The first thing on the page is the **Tu configuración / Your setup** panel, open on the first visit:
+   - Answer **¿Cómo es tu conexión a internet?**: *Buena* (install from the internet) or *Limitada* (download once
+     and use a USB kit).
    - Choose **Windows** (the default, PowerShell), **macOS** (zsh) or **Linux** (bash).
    - Type the folder where projects are kept (for example `C:\dev` or `~/projects`) and the project name.
      Every path, command and Python package name updates to match.
-   - **Guardar / Save** folds the panel into a one-line summary.
-3. The **Continue** card on the first screen always shows the next lesson (module, level, overall progress) and
-   opens it with one tap.
+   - **Guardar y empezar / Save and start** folds the panel into a one-line summary and opens the first lesson.
+     Later the button just saves.
+3. Below it, the **Continue** card always shows the next lesson (module, level, overall progress) and opens it
+   with one tap.
 4. **Tu ruta / Your route** groups the 11 modules into four stages that follow the project brief:
    - *Set up your tools*: repository, Git, uv, environment, libraries
    - *Labelled historical base*: understand the problem, get data
