@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extreme Weather AI Lab</title>
+<meta name="claude:search" content="An interactive, bilingual (English/Spanish) course that guides students step by step through building an AI system that detects extreme weather events: Git repository, conventional commits and branches, uv for Python, environment setup, problem framing, architecture (U-Net, Random Forest, XGBoost), libraries, data sources, training with a strict split, testing with detections, misses and false alarms, and delivering an ONNX model with a model card. Each topic has basic, intermediate, advanced and expert levels with animated diagrams, OS-specific commands, quizzes and progress saved in the browser. Similar to a coding bootcamp syllabus or an interactive tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#route" aria-label="Extreme Weather AI Lab">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#06242b"/><path d="M7 17a5 5 0 0 1 5-5 6 6 0 0 1 11 2.5A3.5 3.5 0 0 1 22.5 21H10a3 3 0 0 1-3-4z" fill="#f2fbfa"/><path d="M15 17l-2.5 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="#f6c445"/></svg>
+      <span>Extreme Weather AI Lab</span>
+    </a>
+    <div class="pill" title="Progress"><span data-i="progress">Progress</span> <span class="meter"><i id="meterBar"></i></span> <b id="meterTxt">0/44</b></div>
+    <div class="seg" role="group" aria-label="Language / Idioma">
+      <button id="langEn" type="button" aria-pressed="true">EN</button>
+      <button id="langEs" type="button" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i="heroTitle">Build an AI that catches extreme weather</h1>
+      <p class="lead" data-i="heroLead">A guided project in 11 modules and 4 levels, from your first repository to delivering a tested model with its model card. Choose your system and folder: every command adapts to you, and your progress is saved in this browser.</p>
+      <form class="setup" id="setup" autocomplete="off">
+        <div>
+          <span class="lab" id="osLbl" data-i="os">Your operating system</span>
+          <div class="seg" role="group" aria-labelledby="osLbl" id="osSeg">
+            <button type="button" data-os="win" aria-pressed="false">Windows</button>
+            <button type="button" data-os="mac" aria-pressed="false">macOS</button>
+            <button type="button" data-os="linux" aria-pressed="false">Linux</button>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="baseIn" data-i="base">Folder where you keep your projects</label>
+            <input type="text" id="baseIn" spellcheck="false" inputmode="text">
+            <div class="presets" id="presets"></div>
+          </div>
+          <div>
+            <label for="projIn" data-i="proj">Project name</label>
+            <input type="text" id="projIn" spellcheck="false" value="extreme-weather-ai">
+            <p class="hint" data-i="projHint">Lowercase letters, numbers and hyphens.</p>
+          </div>
+        </div>
+        <div>
+          <label data-i="pathLabel">Your project will live in</label>
+          <div class="pathout" id="pathOut"></div>
+          <p class="hint" data-i="baseHint">Browsers cannot read your disk, so paste the path here. To copy a folder's path, see “Understand your environment”, Basic level.</p>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <button class="btn primary" type="submit" id="goBtn" data-i="start">Start where you left off</button>
+        </div>
+      </form>
+    </div>
+    <div>
+      <div id="radar"></div>
+      <p class="radar-cap" data-i="radarCap">Illustration: a U-Net warning mask (white outlines) over an extreme rainfall field. Every outcome counts: detections, misses and false alarms.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band brief" id="brief">
+  <div class="wrap">
+    <h2 data-i="briefTitle">The AI's role in this project</h2>
+    <p class="mut" data-i="briefLead">Three deliverables. The modules under each one teach you how to produce it.</p>
+    <div class="grid" id="briefGrid"></div>
+  </div>
+</section>
+
+<section class="band route" id="route">
+  <div class="wrap">
+    <h2 data-i="routeTitle">Your route</h2>
+    <p class="mut" data-i="routeLead">11 modules × 4 levels. Do every module at Basic level first, then come back for the next level, or go deep into one topic.</p>
+    <div class="grid" id="routeGrid"></div>
+  </div>
+</section>
+
+<section class="band lesson" id="lesson">
+  <div class="wrap">
+    <nav class="side" id="side" aria-label="Modules"></nav>
+    <article id="main" aria-live="polite"></article>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3 data-i="progTitle">Your progress</h3>
+      <p data-i="progText">Saved only in this browser. To continue on another computer, copy your progress code and load it there.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div>
+      <label for="codeBox" class="sr" data-i="codeLbl">Progress code</label>
+      <textarea id="codeBox" spellcheck="false" placeholder="Paste a progress code here"></textarea>
+      <div class="actions">
+        <button class="btn" type="button" id="copyCode" data-i="copyCode">Copy progress code</button>
+        <button class="btn" type="button" id="loadCode" data-i="loadCode">Load code</button>
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="resetBtn" data-i="reset">Reset progress</button>
+      </div>
+      <div class="confirm" id="confirm">
+        <span data-i="confirm">Delete all progress in this browser?</span>
+        <button class="btn primary" type="button" id="yesReset" data-i="yes">Yes, delete</button>
+        <button class="btn" type="button" id="noReset" data-i="no">Cancel</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
