@@ -17,7 +17,7 @@ through building an AI system that detects extreme weather events, based on this
 
 | Module | Basic → Intermediate → Advanced → Expert |
 | --- | --- |
-| Create the repository | `git init` → GitHub + `.gitignore` → rulesets, templates, CODEOWNERS → Git LFS, DVC, pre-commit |
+| Create the repository | `git init` → GitHub account (2FA, private email, sign-in) + `.gitignore` → rulesets, templates, CODEOWNERS → Git LFS, DVC, pre-commit |
 | Git, branches & conventional commits | daily loop + commit types → feature branches + PRs → rebase, conflicts, breaking changes → Commitizen, SemVer tags, `git bisect` |
 | Python projects with uv | `uv init/add/run` → Python pinning, dev deps, `uv sync` → CLI entry points, dependency groups → CUDA indexes, `--locked` CI, export |
 | Understand your environment | terminal, paths, PATH → `.venv`, `.env` secrets → hardware sizing, seeds → CI, Docker, WSL2 |

@@ -48,7 +48,7 @@ Each module has a **Basic**, **Intermediate**, **Advanced** and **Expert** lesso
 
 | Module | Basic | Intermediate | Advanced | Expert |
 | --- | --- | --- | --- | --- |
-| Create the repository | `git init`, first commit | GitHub remote, `.gitignore` | rulesets, PR template, CODEOWNERS | Git LFS, DVC, pre-commit |
+| Create the repository | `git init`, first commit | GitHub account, 2FA, private email, sign-in (CLI / browser / SSH), `.gitignore` | rulesets, PR template, CODEOWNERS | Git LFS, DVC, pre-commit |
 | Git, branches & conventional commits | `feat:`, `fix:`, `docs:` … | feature branches, pull requests | rebase, conflicts, breaking changes | Commitizen, SemVer tags, `git bisect` |
 | Python projects with uv | `uv init`, `uv add`, `uv run` | Python pinning, dev group, `uv sync` | CLI entry point, dependency groups | CUDA wheels, `--locked` CI, `uv export` |
 | Understand your environment | terminal, paths, PATH | `.venv`, `.env` secrets | CPU/GPU/RAM sizing, seeds | GitHub Actions, Docker, WSL2 |

@@ -488,7 +488,7 @@
     const ready = K.filter((k) => S.kit[k.id]).length;
     $("kitList").innerHTML = K.map((k) => {
       const mb = k.mb[S.os], what = k.what.en ? k.what : k.what[S.os];
-      return `<label class="kitrow"><input type="checkbox" data-kit="${k.id}" ${S.kit[k.id] ? "checked" : ""}><span><b>${esc(L(k.title))}</b>${k.opt ? ` <span class="mut">(${esc(t("optional"))})</span>` : ""}<br><span class="mut small">${esc(tok(L(what)))}</span></span><span class="kb"><span class="track"><i style="left:0;width:${mb ? Math.max(3, (mb / max) * 100) : 0}%"></i></span><b class="small">${mb ? `${mb <= 1 ? "< 1" : mb} MB` : esc(t("sizeVaries"))}</b></span></label>`;
+      return `<label class="kitrow"><input type="checkbox" data-kit="${k.id}" ${S.kit[k.id] ? "checked" : ""}><span><b>${esc(L(k.title))}</b>${k.opt ? ` <span class="mut">(${esc(t("optional"))})</span>` : ""}<br><span class="mut small">${esc(tok(L(what)))}</span></span><span class="kb"><span class="track"><i style="left:0;width:${mb ? Math.max(3, (mb / max) * 100) : 0}%"></i></span><b class="small">${k.label ? esc(L(k.label)) : mb ? `${mb <= 1 ? "< 1" : mb} MB` : esc(t("sizeVaries"))}</b></span></label>`;
     }).join("");
     $("kitSum").textContent = `${t("kitTotal")} ${({ win: "Windows", mac: "macOS", linux: "Linux" })[S.os]}: ≈ ${total} MB · ${ready}/${K.length} ${t("kitReady")}`;
     $("kitCode").innerHTML = `<h4>${esc(t("kitPrep"))}</h4>${codeBlock({ k: "sh", code: OFF.prepare }, "kp")}${codeBlock({ k: "requirements-offline.txt", code: "@requirements" }, "kr")}<h4>${esc(t("kitLayout"))}</h4>${codeBlock({ k: "text", code: OFF.layout }, "kl")}`;
