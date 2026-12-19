@@ -27,7 +27,7 @@
       lessons: "lessons completed", quizzes: "checks answered correctly", modules: "modules finished",
       saved: "Progress code copied", loaded: "Progress loaded", invalid: "That code is not valid", cleared: "Progress deleted",
       levelOf: "level", done4: "done", detection: "detection", falseAlarm: "false alarm", miss: "miss (escape)",
-      codePlaceholder: "Paste a progress code here", sample: "Sample values for illustration.",
+      codePlaceholder: "Paste a progress code here", sample: "Sample values for illustration.", wrap: "Wrap",
       net: "Internet", online: "Good", limited: "Limited",
       whLabel: "Wheelhouse folder (the downloaded packages)", whHint: "Where you copy the packages from your offline kit. Use the same path on every computer of the class.",
       kitTitle: "Your offline kit", kitLead: "Limited internet mode. Download these files once on a computer with a good connection (a school lab, a library, the teacher's laptop), copy them to a USB drive and install everything without internet. Each lesson now shows its offline steps first.",
@@ -54,7 +54,7 @@
       lessons: "lecciones completadas", quizzes: "preguntas acertadas", modules: "módulos terminados",
       saved: "Código de progreso copiado", loaded: "Progreso cargado", invalid: "Ese código no es válido", cleared: "Progreso borrado",
       levelOf: "nivel", done4: "hecho", detection: "detección", falseAlarm: "falsa alarma", miss: "escape (no detectado)",
-      codePlaceholder: "Pega aquí un código de progreso", sample: "Valores de muestra, solo ilustrativos.",
+      codePlaceholder: "Pega aquí un código de progreso", sample: "Valores de muestra, solo ilustrativos.", wrap: "Ajustar",
       net: "Internet", online: "Buena", limited: "Limitada",
       whLabel: "Carpeta wheelhouse (los paquetes descargados)", whHint: "Donde copias los paquetes de tu kit sin conexión. Usa la misma ruta en todas las computadoras de la clase.",
       kitTitle: "Tu kit sin conexión", kitLead: "Modo de internet limitado. Descarga estos archivos una vez en una computadora con buena conexión (un laboratorio, una biblioteca, la laptop del docente), cópialos a una memoria USB e instala todo sin internet. Cada lección muestra ahora primero sus pasos sin conexión.",
@@ -175,7 +175,18 @@
   const VIZ = {
     repo: {
       cap: T("Your folder gains a hidden .git history; push sends it to GitHub, pull brings teammates' work back.", "Tu carpeta gana un historial .git oculto; push lo envía a GitHub y pull trae el trabajo del equipo."),
-      html: () => `<svg viewBox="0 0 640 240" role="img" aria-label="local repository and GitHub remote">
+      html: (lvl, narrow) => narrow ? `<svg viewBox="0 0 360 440" role="img" aria-label="local repository and GitHub remote">
+        ${box(10, 10, 340, 180, "var(--bg)", "var(--line)")}
+        ${txt(26, 40, S.proj + "/", { w: 700, font: MONO, size: 15 })}
+        ${["README.md", ".gitignore", "pyproject.toml", "src/", ".git/"].map((f, i) => txt(38, 68 + i * 24, f, { size: 15, font: MONO, w: 400, fill: f === ".git/" ? "var(--acc)" : "var(--mut)" })).join("")}
+        ${[0, 1, 2, 3].map((i) => `<circle class="pop" style="animation-delay:${0.3 + i * 0.45}s" cx="310" cy="${160 - i * 30}" r="9" fill="var(--rain)"/>`).join("")}
+        <path d="M120 196 V264" stroke="var(--rain)" stroke-width="4" class="flow" fill="none"/>
+        <path d="M240 264 V196" stroke="var(--acc)" stroke-width="4" class="flow" fill="none"/>
+        ${txt(110, 236, "git push", { a: "end", font: MONO, size: 15 })}${txt(250, 236, "git pull", { font: MONO, size: 15 })}
+        ${box(10, 270, 340, 160, "var(--sea)")}
+        <path d="M138 350a26 26 0 0 1 26-26 32 32 0 0 1 58 12 19 19 0 0 1-2 38h-76a16 16 0 0 1-6-24z" fill="#f2fbfa" opacity=".95"/>
+        ${txt(180, 410, "GitHub · origin", { a: "middle", fill: "#f2fbfa", w: 700 })}
+      </svg>` : `<svg viewBox="0 0 640 240" role="img" aria-label="local repository and GitHub remote">
         ${box(10, 30, 230, 180, "var(--bg)", "var(--line)")}
         ${txt(28, 62, S.proj + "/", { w: 700, font: MONO, size: 15 })}
         ${["README.md", ".gitignore", "pyproject.toml", "src/", ".git/"].map((f, i) => txt(40, 92 + i * 24, f, { size: 15, font: MONO, w: 400, fill: f === ".git/" ? "var(--acc)" : "var(--mut)" })).join("")}
@@ -190,9 +201,24 @@
     },
     git: {
       cap: T("main stays stable; each idea lives in a short branch with conventional commits and returns through a reviewed pull request.", "main se mantiene estable; cada idea vive en una rama corta con commits convencionales y vuelve mediante un pull request revisado."),
-      html: () => {
+      html: (lvl, narrow) => {
+        if (narrow) {
+          let d = 0;
+          const dot = (x, y, c) => `<circle class="pop" style="animation-delay:${(d += 0.45)}s" cx="${x}" cy="${y}" r="10" fill="${c}"/>`;
+          const msg = (x, y, m, fill = "var(--ink)", w = 400) => txt(x, y + 5, m, { size: 14, font: MONO, w, fill });
+          return `<svg viewBox="0 0 360 400" role="img" aria-label="branch graph">
+            <path d="M34 30 V380" stroke="var(--sea2)" stroke-width="6" fill="none"/>
+            <path d="M34 110 C34 140 84 130 84 160 V280 C84 310 34 300 34 330" stroke="var(--acc)" stroke-width="5" fill="none" class="flow"/>
+            ${txt(16, 20, "main", { w: 700, fill: "var(--sea2)" })}
+            ${dot(34, 50, "var(--sea2)")}${msg(58, 50, "docs: add README", "var(--mut)")}
+            ${dot(34, 110, "var(--sea2)")}${msg(58, 110, "build: uv project", "var(--mut)")}
+            ${txt(104, 150, "feat/label-extremes", { w: 700, fill: "var(--acc)", font: MONO, size: 14 })}
+            ${[[180, "feat(labels): p99 rule"], [230, "test(labels): runs ≥ 3 days"], [280, "fix(labels): train-only p99"]].map(([y, m]) => dot(84, y, "var(--acc)") + msg(104, y, m)).join("")}
+            ${dot(34, 340, "var(--rain)")}${msg(58, 340, "merge PR · v1.1.0", "var(--rain)", 700)}
+          </svg>`;
+        }
         const main = [[50, "docs: add README"], [150, "build: uv project"]];
-        const feat = [[250, "feat(labels): p99 rule"], [350, "test(labels): runs ≥ 3 days"], [450, "fix(labels): train-only thresholds"]];
+        const feat = [[250, "feat(labels): p99 rule"], [350, "test(labels): runs ≥ 3 days"], [450, "fix(labels): train-only p99"]];
         let d = 0;
         const dot = (x, y, c) => `<circle class="pop" style="animation-delay:${(d += 0.45)}s" cx="${x}" cy="${y}" r="11" fill="${c}"/>`;
         return `<svg viewBox="0 0 640 260" role="img" aria-label="branch graph">
@@ -207,8 +233,12 @@
     },
     uv: {
       cap: T("You edit pyproject.toml (or run uv add); uv resolves exact versions into uv.lock and builds .venv; uv run executes inside it.", "Editas pyproject.toml (o usas uv add); uv resuelve versiones exactas en uv.lock y construye .venv; uv run ejecuta dentro de él."),
-      html: () => {
+      html: (lvl, narrow) => {
         const n = [["pyproject.toml", T("what you want", "lo que quieres"), "uv add"], ["uv", T("resolver", "resolutor"), "uv lock"], ["uv.lock", T("exact versions", "versiones exactas"), "uv sync"], [".venv", T("installed", "instalado"), "uv run"]];
+        if (narrow) return `<svg viewBox="0 0 360 430" role="img" aria-label="uv workflow">
+          <path d="M110 60 V370" stroke="var(--rain)" stroke-width="4" class="flow" fill="none"/>
+          ${n.map(([a, b, c], i) => { const y = 10 + i * 105; const hot = i === 1; return `${box(10, y, 200, 84, hot ? "var(--sea)" : "var(--bg)", hot ? "none" : "var(--line)")}<g class="pop" style="animation-delay:${0.2 + i * 0.35}s">${txt(110, y + 36, a, { a: "middle", font: MONO, size: 15, w: 700, fill: hot ? "#f2fbfa" : "var(--ink)" })}${txt(110, y + 62, L(b), { a: "middle", size: 15, w: 400, fill: hot ? "#a9cfd2" : "var(--mut)" })}</g>${txt(228, y + 48, c, { font: MONO, size: 15, fill: "var(--acc)" })}`; }).join("")}
+        </svg>`;
         return `<svg viewBox="0 0 640 210" role="img" aria-label="uv workflow">
           <path d="M120 80 H520" stroke="var(--rain)" stroke-width="4" class="flow" fill="none"/>
           ${n.map(([a, b, c], i) => { const x = 10 + i * 160; const hot = i === 1; return `${box(x, 30, 140, 100, hot ? "var(--sea)" : "var(--bg)", hot ? "none" : "var(--line)")}<g class="pop" style="animation-delay:${0.2 + i * 0.35}s">${txt(x + 70, 72, a, { a: "middle", font: MONO, size: 15, w: 700, fill: hot ? "#f2fbfa" : "var(--ink)" })}${txt(x + 70, 100, L(b), { a: "middle", size: 15, w: 400, fill: hot ? "#a9cfd2" : "var(--mut)" })}</g>${txt(x + 70, 170, c, { a: "middle", font: MONO, size: 15, fill: "var(--acc)" })}`; }).join("")}
@@ -217,13 +247,16 @@
     },
     env: {
       cap: T("Your code runs on top of a stack. When something fails, find the layer: hardware, system, shell, Python, environment or your code.", "Tu código corre sobre una pila. Cuando algo falla, encuentra la capa: hardware, sistema, terminal, Python, entorno o tu código."),
-      html: () => {
+      html: (lvl, narrow) => {
         const osName = { win: "Windows 11", mac: "macOS", linux: "Linux (Ubuntu…)" }[S.os];
         const layers = [
           [T("Hardware", "Hardware"), "CPU · RAM · GPU · disk"], [T("Operating system", "Sistema operativo"), osName],
           [T("Shell", "Terminal"), SHELL[S.os]], ["Python", "uv python 3.12"],
           [T("Environment", "Entorno"), ".venv · uv.lock"], [T("Your code", "Tu código"), `src/${PKG()}/`]
         ];
+        if (narrow) return `<svg viewBox="0 0 360 330" role="img" aria-label="environment stack">
+          ${layers.map(([a, b], i) => { const y = 272 - i * 52, inset = i * 8; return `<g class="rise" style="animation-delay:${i * 0.9}s"><rect x="${10 + inset}" y="${y}" width="${340 - 2 * inset}" height="46" rx="9" fill="${i === 5 ? "var(--acc)" : i % 2 ? "var(--sea2)" : "var(--sea)"}"/></g>${txt(24 + inset, y + 20, L(a), { fill: "#f2fbfa", w: 700, size: 15 })}${txt(24 + inset, y + 38, b, { fill: "#d4ecec", w: 400, font: MONO, size: 13 })}`; }).join("")}
+        </svg>`;
         return `<svg viewBox="0 0 640 300" role="img" aria-label="environment stack">
           ${layers.map(([a, b], i) => { const y = 250 - i * 44, inset = i * 26; return `<g class="rise" style="animation-delay:${i * 0.9}s"><rect x="${20 + inset}" y="${y}" width="${600 - 2 * inset}" height="38" rx="9" fill="${i === 5 ? "var(--acc)" : i % 2 ? "var(--sea2)" : "var(--sea)"}"/></g>${txt(40 + inset, y + 25, L(a), { fill: "#f2fbfa", w: 700 })}${txt(600 - inset, y + 25, b, { fill: "#d4ecec", w: 400, a: "end", font: MONO, size: 14 })}`; }).join("")}
         </svg>`;
@@ -260,9 +293,20 @@
     },
     arch: {
       cap: T("The pipeline, stage by stage. At the training stage you choose the model family by the question: maps → U-Net, points → RF / XGBoost.", "El pipeline etapa a etapa. En la etapa de entrenamiento eliges la familia de modelo según la pregunta: mapas → U-Net, puntos → RF / XGBoost."),
-      html: () => {
+      html: (lvl, narrow) => {
         const st = [["download", T("Download", "Descargar")], ["label", T("Label extremes", "Etiquetar extremos")], ["features", T("Features", "Variables")], ["split", T("Split by time", "Separar por tiempo")], ["train", T("Train", "Entrenar")], ["evaluate", T("Evaluate", "Evaluar")], ["export", T("Export .onnx/.h5", "Exportar .onnx/.h5")], ["register", T("ModelManager", "ModelManager")]];
         const steps = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${st.map(([c, n], i) => `<div class="stat rise" style="animation-delay:${i * 0.6}s;animation-duration:${st.length * 0.6}s"><span style="font-family:${MONO}">ewai ${c}</span><b style="font-size:18px">${esc(L(n))}</b></div>`).join("")}</div>`;
+        const k = 360 / 640, X = (v) => (v * k).toFixed(1);
+        const unetN = `<svg viewBox="0 0 360 240" role="img" aria-label="U-Net" style="margin-top:14px">
+          ${[[30, 20, 160], [110, 50, 100], [190, 80, 40]].map(([x, y, h], i) => `<rect x="${X(x)}" y="${y}" width="${X(36 + i * 10)}" height="${h}" rx="5" fill="var(--sea${i ? "2" : ""})"/>`).join("")}
+          <rect x="${X(285)}" y="95" width="${X(70)}" height="20" rx="5" fill="var(--acc)"/>
+          ${[[400, 80, 40], [480, 50, 100], [560, 20, 160]].map(([x, y, h], i) => `<rect x="${X(x)}" y="${y}" width="${X(56 - i * 10)}" height="${h}" rx="5" fill="var(--rain)"/>`).join("")}
+          <path d="M${X(66)} 18 C${X(200)} -10 ${X(440)} -10 ${X(560)} 18" stroke="var(--acc)" stroke-width="3" fill="none" class="flow"/>
+          <path d="M${X(156)} 48 C${X(260)} 20 ${X(380)} 20 ${X(480)} 48" stroke="var(--acc)" stroke-width="3" fill="none" class="flow"/>
+          ${txt(180, 140, "bottleneck", { a: "middle", size: 15 })}
+          ${txt(6, 206, S.lang === "es" ? "codificador: contexto" : "encoder: context", { size: 15 })}${txt(354, 230, S.lang === "es" ? "decodificador: detalle" : "decoder: detail", { size: 15, a: "end" })}
+        </svg>`;
+        if (narrow) return steps + unetN;
         const unet = `<svg viewBox="0 0 640 220" role="img" aria-label="U-Net" style="margin-top:14px">
           ${[[30, 20, 160], [110, 50, 100], [190, 80, 40]].map(([x, y, h], i) => `<rect x="${x}" y="${y}" width="${36 + i * 10}" height="${h}" rx="6" fill="var(--sea${i ? "2" : ""})"/>`).join("")}
           <rect x="285" y="95" width="70" height="20" rx="6" fill="var(--acc)"/>
@@ -300,20 +344,22 @@
     },
     train: {
       cap: T("Strict split by time blocks (top) versus a random shuffle (bottom), where test days sit next to almost identical training days: leakage.", "Separación rígida por bloques de tiempo (arriba) frente a una mezcla aleatoria (abajo), donde los días de test quedan junto a días casi idénticos de entrenamiento: fuga."),
-      html: () => {
-        const x = (y) => 20 + ((y - 1991) / 34) * 600;
-        const r = rng(3);
+      html: (lvl, narrow) => {
+        const W = narrow ? 360 : 640, L0 = narrow ? 12 : 20, span = W - 2 * L0, fs = narrow ? 14 : 15;
+        const x = (y) => L0 + ((y - 1991) / 34) * span;
+        const r = rng(3), sw = span / 120;
         let stripes = "";
-        for (let i = 0; i < 120; i++) { const u = r(); stripes += `<rect x="${20 + i * 5}" y="150" width="5" height="34" fill="${u < 0.7 ? "var(--rain)" : u < 0.85 ? "var(--sun)" : "var(--acc)"}"/>`; }
-        const blk = (a, b, c, l, i) => `<rect class="grow" style="animation-delay:${i * 0.5}s" x="${x(a)}" y="40" width="${x(b + 1) - x(a) - 3}" height="44" rx="8" fill="${c}"/>${txt((x(a) + x(b + 1)) / 2, 68, l, { a: "middle", w: 700, fill: c === "var(--sun)" ? "#10242a" : "#fff", size: 15 })}${txt(x(a), 108, String(a), { size: 13, w: 400, fill: "var(--mut)" })}`;
-        return `<svg viewBox="0 0 640 220" role="img" aria-label="temporal split">
-          ${txt(20, 28, S.lang === "es" ? "Bloques de tiempo: correcto" : "Time blocks: correct", { w: 700 })}
+        for (let i = 0; i < 120; i++) { const u = r(); stripes += `<rect x="${(L0 + i * sw).toFixed(1)}" y="150" width="${sw.toFixed(2)}" height="34" fill="${u < 0.7 ? "var(--rain)" : u < 0.85 ? "var(--sun)" : "var(--acc)"}"/>`; }
+        const foot = S.lang === "es" ? ["los vecinos de cada día de test", "están en entrenamiento"] : ["every test day has its neighbours", "in training"];
+        const blk = (a, b, c, l, i) => `<rect class="grow" style="animation-delay:${i * 0.5}s" x="${x(a)}" y="40" width="${x(b + 1) - x(a) - 3}" height="44" rx="8" fill="${c}"/>${txt((x(a) + x(b + 1)) / 2, 68, l, { a: "middle", w: 700, fill: c === "var(--sun)" ? "#10242a" : "#fff", size: fs })}${txt(x(a), 108, String(a), { size: 13, w: 400, fill: "var(--mut)" })}`;
+        return `<svg viewBox="0 0 ${W} ${narrow ? 240 : 220}" role="img" aria-label="temporal split">
+          ${txt(L0, 28, S.lang === "es" ? "Bloques de tiempo: correcto" : "Time blocks: correct", { w: 700 })}
           ${blk(1991, 2014, "var(--rain)", S.lang === "es" ? "entrenamiento 1991–2014" : "train 1991–2014", 0)}
           ${blk(2015, 2019, "var(--sun)", "val", 1)}${blk(2020, 2024, "var(--acc)", "test", 2)}
-          ${txt(20, 140, S.lang === "es" ? "Mezcla aleatoria: fuga" : "Random shuffle: leakage", { w: 700, fill: "var(--acc)" })}
+          ${txt(L0, 140, S.lang === "es" ? "Mezcla aleatoria: fuga" : "Random shuffle: leakage", { w: 700, fill: "var(--acc)" })}
           ${stripes}
-          <rect x="18" y="148" width="604" height="38" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4" class="blink"/>
-          ${txt(20, 210, S.lang === "es" ? "los vecinos de cada día de test están en entrenamiento" : "every test day has its neighbours in training", { size: 14, w: 400, fill: "var(--mut)" })}
+          <rect x="${L0 - 2}" y="148" width="${span + 4}" height="38" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4" class="blink"/>
+          ${narrow ? txt(L0, 210, foot[0], { size: 14, w: 400, fill: "var(--mut)" }) + txt(L0, 230, foot[1], { size: 14, w: 400, fill: "var(--mut)" }) : txt(L0, 210, foot.join(" "), { size: 14, w: 400, fill: "var(--mut)" })}
         </svg>`;
       }
     },
@@ -401,6 +447,8 @@
   function renderRoute() {
     $("routeGrid").innerHTML = C.modules.map((m) => { const n = modDone(m); return `<button type="button" class="stop${n === 4 ? " done" : ""}" data-go="${m.id}" aria-current="${m.id === S.mod}"><span class="ic">${icon(m.icon, 22)}</span><strong>${esc(L(m.title))}</strong><span>${esc(L(m.sub))}</span><span class="pips" aria-label="${n}/4">${LV.map((l) => `<i class="${S.done[lessonKey(m.id, l)] ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("");
     $("side").innerHTML = C.modules.map((m) => `<button type="button" data-go="${m.id}" aria-current="${m.id === S.mod}">${icon(m.icon, 18, m.id === S.mod ? "#f2fbfa" : "currentColor")}<span>${esc(L(m.title))}</span><span class="n">${modDone(m)}/4</span></button>`).join("");
+    const cur = $("side").querySelector('[aria-current="true"]'), side = $("side");
+    if (cur && side.scrollWidth > side.clientWidth) side.scrollLeft = cur.offsetLeft - (side.clientWidth - cur.clientWidth) / 2;
     const d = doneCount();
     $("meterTxt").textContent = `${d}/44`;
     $("meterBar").style.width = `${(d / 44) * 100}%`;
@@ -409,12 +457,15 @@
     $("stats").innerHTML = [[d + "/44", t("lessons")], [right + "/44", t("quizzes")], [fin + "/11", t("modules")]].map(([a, b]) => `<div class="stat"><b>${a}</b><span>${esc(b)}</span></div>`).join("");
   }
 
-  const hl = (code) => esc(code).split("\n").map((ln) => ln.replace(/(^|\s)(#.*)$/, '$1<span class="c">$2</span>')).join("\n");
+  const RAW = new Map();
+  const hl = (code) => esc(code).split("\n").map((ln) => `<span class="ln">${ln.replace(/(^|\s)(#.*)$/, '$1<span class="c">$2</span>') || "\u00a0"}</span>`).join("");
+  const wrapOn = () => S.wrap ?? matchMedia("(max-width: 600px)").matches;
   function codeBlock(s, i) {
     const src = pick(s.code);
     const raw = offRewrite(tok(src === "@requirements" ? OFF.requirements : src));
     const label = s.k === "sh" ? SHELL[S.os] : s.k === "py" ? "Python" : s.k === "text" ? t("text") : `${t("file")} · ${tok(s.k)}`;
-    return `<div class="code"><div class="bar"><span>${esc(label)}</span><button type="button" data-copy="${i}">${esc(t("copy"))}</button></div><pre><code id="code${i}">${hl(raw)}</code></pre></div>`;
+    RAW.set(String(i), raw);
+    return `<div class="code"><div class="bar"><span>${esc(label)}</span><span class="btns"><button type="button" data-wrap aria-pressed="${wrapOn()}">${esc(t("wrap"))}</button><button type="button" data-copy="${i}">${esc(t("copy"))}</button></span></div><pre><code id="code${i}">${hl(raw)}</code></pre></div>`;
   }
 
   const stepList = (steps, pre, tags) => `<ol class="steps">${steps.map((s, i) => `<li><div><p>${esc(tok(L(s.t)))}${tags ? tags(s) : ""}</p>${s.code ? codeBlock(s, pre + i) : ""}</div></li>`).join("")}</ol>`;
@@ -444,13 +495,16 @@
   }
 
   let cleanup = null, lastVk = "";
+  const narrowNow = () => ($("main").clientWidth || innerWidth) < 560;
+  let lastNarrow = null;
   function renderLesson() {
     const m = C.modules[modIdx()], lv = S.lvl, x = m.levels[lv], key = lessonKey(m.id, lv);
     const qa = S.quiz[key];
     const vz = VIZ[m.viz];
     const flat = C.modules.flatMap((mm) => LV.map((l) => [mm.id, l]));
     const pos = flat.findIndex(([a, b]) => a === m.id && b === lv);
-    const vk = [m.id, lv, S.lang, S.os, S.proj].join("|");
+    const narrow = (lastNarrow = narrowNow());
+    const vk = [m.id, lv, S.lang, S.os, S.proj, narrow].join("|");
     const oldViz = vk === lastVk ? $("vizBox") : null;
     if (!oldViz && cleanup) { cleanup(); cleanup = null; }
     $("main").innerHTML = `
@@ -469,20 +523,24 @@
         <div class="actions">
           <button class="btn primary" type="button" id="doneBtn" aria-pressed="${!!S.done[key]}">${esc(t(S.done[key] ? "done" : "markDone"))}</button>
           <span class="spacer"></span>
-          <button class="btn" type="button" data-nav="${pos - 1}" ${pos === 0 ? "disabled" : ""}>← ${esc(t("prev"))}</button>
-          <button class="btn" type="button" data-nav="${pos + 1}" ${pos === flat.length - 1 ? "disabled" : ""}>${esc(t("next"))} →</button>
+          <button class="btn" type="button" data-nav="${pos - 1}" aria-label="${esc(t("prev"))}" ${pos === 0 ? "disabled" : ""}>←<span class="lbl"> ${esc(t("prev"))}</span></button>
+          <button class="btn" type="button" data-nav="${pos + 1}" aria-label="${esc(t("next"))}" ${pos === flat.length - 1 ? "disabled" : ""}><span class="lbl">${esc(t("next"))} </span>→</button>
         </div>
       </div>`;
     if (oldViz) $("vizBox").replaceWith(oldViz);
     else {
-      $("vizBox").innerHTML = `${vz.html(lv)}<p class="cap">${esc(L(vz.cap))}</p>`;
+      $("vizBox").innerHTML = `${vz.html(lv, narrow)}<p class="cap">${esc(L(vz.cap))}</p>`;
       if (vz.init) cleanup = vz.init();
       lastVk = vk;
     }
     $("main").dataset.flat = JSON.stringify(flat);
   }
 
-  function renderAll() { applyUI(); setPath(); renderKit(); renderBrief(); renderRoute(); renderLesson(); }
+  const applyWrap = () => {
+    document.documentElement.classList.toggle("wrapcode", wrapOn());
+    document.querySelectorAll("[data-wrap]").forEach((b) => b.setAttribute("aria-pressed", wrapOn()));
+  };
+  function renderAll() { applyWrap(); applyUI(); setPath(); renderKit(); renderBrief(); renderRoute(); renderLesson(); }
   const refresh = () => { save(); renderRoute(); renderLesson(); };
 
   function go(mod, lvl, scroll) {
@@ -535,7 +593,8 @@
       const g = e.target.closest("[data-go]");
       if (g) { const m = C.modules.find((x) => x.id === g.dataset.go); const next = LV.find((l) => !S.done[lessonKey(m.id, l)]) || "basic"; go(m.id, g.closest("#side") && m.id === S.mod ? S.lvl : next, true); return; }
       const lv = e.target.closest("[data-lvl]"); if (lv) { go(S.mod, lv.dataset.lvl); return; }
-      const cp = e.target.closest("[data-copy]"); if (cp) { copyText($("code" + cp.dataset.copy).textContent, cp); return; }
+      const cp = e.target.closest("[data-copy]"); if (cp) { copyText(RAW.get(cp.dataset.copy) ?? $("code" + cp.dataset.copy).textContent, cp); return; }
+      if (e.target.closest("[data-wrap]")) { S.wrap = !wrapOn(); save(); applyWrap(); return; }
       const an = e.target.closest("[data-ans]");
       if (an) { S.quiz[lessonKey(S.mod, S.lvl)] = +an.dataset.ans; refresh(); return; }
       if (e.target.closest("#doneBtn")) { const k = lessonKey(S.mod, S.lvl); S.done[k] = !S.done[k]; if (!S.done[k]) delete S.done[k]; else toast(`✓ ${L(C.modules[modIdx()].title)} · ${t(S.lvl)}`); refresh(); return; }
@@ -548,6 +607,8 @@
       if (i >= 0 && i < 4) { go(S.mod, LV[i]); document.querySelector(`[data-lvl="${LV[i]}"]`)?.focus(); }
     });
     addEventListener("hashchange", () => { if (fromHash()) refresh(); });
+    let rz;
+    addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (narrowNow() !== lastNarrow) renderLesson(); applyWrap(); }, 150); });
 
     $("copyCode").addEventListener("click", async () => {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, done: S.done, quiz: S.quiz, os: S.os, base: S.base, proj: S.proj, net: S.net, wh: S.wh, kit: S.kit }))));
