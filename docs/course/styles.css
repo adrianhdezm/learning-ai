@@ -114,6 +114,7 @@ nav.side button:hover{background:var(--panel)}
 nav.side button[aria-current=true]{background:var(--sea);color:var(--on-sea)}
 nav.side .n{margin-left:auto;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 nav.side button[aria-current=true] .n{color:var(--on-sea-mut)}
+nav.side{position:relative}
 @media(min-width:901px){nav.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}}
 .mhead{display:flex;gap:16px;align-items:center;margin-bottom:10px}
 .mhead .ic{width:56px;height:56px;border-radius:14px;background:var(--sea);display:grid;place-items:center;flex:none}
@@ -140,6 +141,10 @@ ol.steps p{margin:4px 0 8px}
 .code .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 14px;background:#ffffff0f;font-size:13px;color:#9cc4c4}
 .code .bar button{border:1px solid #ffffff33;background:transparent;color:#e7f6f4;border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600}
 .code pre{margin:0;padding:12px 14px;font:13.5px/1.55 var(--mono);tab-size:4}
+.code .ln{display:block;white-space:pre}
+.wrapcode .code .ln{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2.5ch;text-indent:-2.5ch}
+.code .btns{display:flex;gap:6px}
+.code .bar button[aria-pressed=true]{background:#ffffff26}
 .code .c{color:#7fa7a8}.code .k{color:#ffb19f}.code .s{color:#bfe9a2}
 .tip{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--rain-soft);border-radius:12px;padding:14px;margin:18px 0}
 .tip p{margin:0}
@@ -177,7 +182,7 @@ ol.steps p{margin:4px 0 8px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .chips .col{background:var(--bg);border-radius:12px;padding:12px}
 .chips h4{font-size:15px;margin-bottom:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;margin:0 4px 6px 0;font:600 13px var(--mono);background:var(--panel);border:1px solid var(--line)}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;margin:0 4px 6px 0;font:600 13px var(--mono);background:var(--panel);border:1px solid var(--line)}
 .chip .sig{height:10px}.chip .sig i{width:3px}
 .chip .sig i:nth-child(1){height:4px}.chip .sig i:nth-child(2){height:6px}.chip .sig i:nth-child(3){height:8px}.chip .sig i:nth-child(4){height:10px}
 
@@ -267,4 +272,29 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
   .netbox .small{display:none}
   header .pill{display:none}
   header .seg button{padding:0 10px}
+}
+
+/* phones and touch screens */
+@media (pointer:coarse){
+  .links button,.presets button,.code .bar button,.seg button{min-height:44px}
+}
+@media(max-width:600px){
+  .mhead .ic{width:44px;height:44px;border-radius:12px}
+  .mhead h2{font-size:26px}
+  .mhead p{font-size:15px}
+  .goal{font-size:19px}
+  .viz{margin-inline:-6px;padding:12px 10px}
+  ol.steps>li{grid-template-columns:28px minmax(0,1fr);gap:10px}
+  ol.steps>li::before{width:28px;height:28px;font-size:14px}
+  .code pre{font-size:13px;padding:10px 12px}
+  .card>.actions{position:sticky;bottom:0;z-index:6;background:var(--bg);margin:18px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);flex-wrap:nowrap}
+  .card>.actions .spacer{display:none}
+  .card>.actions #doneBtn{flex:1;padding:0 10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px)}
+  header .seg button{min-height:44px}
+  .brand{min-height:44px}
+  .card>.actions .lbl{display:none}
+  .card>.actions [data-nav]{width:52px;padding:0}
+  footer textarea{font-size:16px}
+  .quiz{padding:14px}
 }

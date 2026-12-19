@@ -109,6 +109,14 @@ The offline workflow was tested end to end in a clean project:
 - pre-commit with local hooks
 
 
+On phones the course adapts:
+- diagrams switch to tall layouts with readable text, and the module bar keeps the current module in view
+- code blocks wrap with indented continuation lines (**Ajustar / Wrap** toggles it)
+- *Previous*, *Mark as completed* and *Next* stay in a bar at the bottom of the screen
+- every button is at least 44 px tall
+
+It was checked at 360 and 390 px wide in both connection modes.
+
 A lesson can be linked directly with `#<module>-<level>`, for example
 <https://adrianhdezm.github.io/learning-ai/course/#train-advanced>. Module ids: `repo`, `git`, `uv`,
 `env`, `logic`, `arch`, `libs`, `data`, `train`, `test`, `deliver`.
