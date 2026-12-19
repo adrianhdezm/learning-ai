@@ -6,7 +6,8 @@ in English and Spanish.
 **▶ Open the course: <https://adrianhdezm.github.io/learning-ai/course/>**
 
 It runs in the browser. Students need no account and no installation to read it, and their progress is saved in
-their own browser.
+their own browser. It opens **in Spanish with Windows (PowerShell) commands** by default; English, macOS and Linux
+are one click away.
 
 ## Extreme Weather AI Lab
 
@@ -63,8 +64,9 @@ Every lesson has a goal, an explanation, numbered steps with code to copy, a tip
 
 ### How students use it
 
-1. Open <https://adrianhdezm.github.io/learning-ai/course/> and choose **EN** or **ES** at the top.
-2. Choose **Windows**, **macOS** or **Linux**. Commands switch between PowerShell, zsh and bash.
+1. Open <https://adrianhdezm.github.io/learning-ai/course/>. It starts in **Spanish (ES)**; **EN** is at the top right.
+2. It starts with **Windows** (PowerShell) commands; choose **macOS** (zsh) or **Linux** (bash) if needed.
+   Each student's choice is remembered on later visits.
 3. Type the folder where they keep projects (for example `C:\dev` or `~/projects`) and the project name.
    Every path, command and Python package name in the lessons updates to match.
 4. Follow the route: every module at **Basic** first, then the next level. Mark each lesson as completed.
@@ -92,13 +94,21 @@ docs/
     ├── index.html      # page structure
     ├── styles.css      # light and dark themes
     ├── content.js      # all lesson text, English and Spanish
-    ├── app.js          # rendering, visuals, quizzes, saved progress
+    ├── app.js          # rendering, visuals, quizzes, saved progress, defaults (ES + Windows)
     └── README.md       # how to edit the course
 ```
 
 Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Run locally
+
+Windows (PowerShell):
+
+```powershell
+py -m http.server 8000 --directory docs
+```
+
+macOS / Linux:
 
 ```bash
 python3 -m http.server 8000 --directory docs

@@ -31,7 +31,10 @@ through building an AI system that detects extreme weather events, based on this
 
 Features:
 
-- **OS-aware commands**: choose Windows (PowerShell), macOS (zsh) or Linux (bash); every command changes.
+- **Defaults: Spanish and Windows.** A first visit opens in Spanish with PowerShell commands. Students switch to
+  English, macOS (zsh) or Linux (bash) at the top, and their choice is saved. To change the defaults, edit
+  `defaults()` in `app.js` and the initial texts in `index.html` (`<html lang>` and the `data-i` elements).
+- **OS-aware commands**: every command changes with the chosen system.
 - **Project folder and name**: students type where they keep projects; all paths and the Python package name adapt.
 - **Animated diagrams** for every module, plus two interactive ones (the class-imbalance trap and the
   detections / misses / false alarms threshold).
@@ -54,8 +57,12 @@ and onnxruntime 1.32.
 
 ## Run it locally
 
+```powershell
+py -m http.server 8000 --directory docs        # Windows
+```
+
 ```bash
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000 --directory docs   # macOS / Linux
 ```
 
 Then open <http://localhost:8000/course/>. Opening `index.html` directly from disk also works.
