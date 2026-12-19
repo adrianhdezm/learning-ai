@@ -1,5 +1,7 @@
 # Extreme Weather AI Lab — interactive course
 
+**Live course: <https://adrianhdezm.github.io/learning-ai/course/>**
+
 An interactive, bilingual (English / Español) course that guides students step by step
 through building an AI system that detects extreme weather events, based on this brief:
 
@@ -53,16 +55,22 @@ and onnxruntime 1.32.
 ## Run it locally
 
 ```bash
-cd docs/course
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory docs
 ```
 
-Then open <http://localhost:8000>. Opening `index.html` directly from disk also works.
+Then open <http://localhost:8000/course/>. Opening `index.html` directly from disk also works.
 
-## Publish with GitHub Pages
+## Published page
 
-In the repository settings, go to **Pages** and choose **Deploy from a branch**, branch `main`,
-folder `/docs`. The course is then served at `https://<user>.github.io/<repo>/course/`.
+GitHub Pages serves the `docs/` folder of `main`:
+
+- Course: <https://adrianhdezm.github.io/learning-ai/course/>
+- Site root <https://adrianhdezm.github.io/learning-ai/> redirects to the course (`docs/index.html`).
+- Direct link to a lesson: `#<module>-<level>`, for example
+  <https://adrianhdezm.github.io/learning-ai/course/#logic-basic>.
+
+Every merge into `main` republishes the page within a few minutes. Check a change locally before merging:
+students' saved progress depends on the module ids staying the same.
 
 ## Editing content
 
