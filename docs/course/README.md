@@ -35,6 +35,9 @@ Features:
   English, macOS (zsh) or Linux (bash) at the top, and their choice is saved. To change the defaults, edit
   `defaults()` in `app.js` and the initial texts in `index.html` (`<html lang>` and the `data-i` elements).
 - **OS-aware commands**: every command changes with the chosen system.
+- **Limited internet mode** (top bar, *Internet: Limitada / Limited*): an offline download kit with measured sizes,
+  offline versions of the lessons that need a connection (wheelhouse, Git bundles, local hooks, resumable
+  downloads), and tags on each step saying whether it needs internet. Content is in `offline.js`.
 - **Project folder and name**: students type where they keep projects; all paths and the Python package name adapt.
 - **Animated diagrams** for every module, plus two interactive ones (the class-imbalance trap and the
   detections / misses / false alarms threshold).
@@ -48,6 +51,8 @@ Features:
 | `index.html` | Page structure |
 | `styles.css` | Styles (light and dark themes) |
 | `content.js` | **All lesson content**, both languages. Edit here to change or add lessons. |
+| `offline.js` | Limited-internet mode: the offline kit and the offline version of each lesson (keyed `<module>-<level>`). |
+| `offline/requirements-offline.txt` | Libraries a teacher downloads into the wheelhouse. |
 | `app.js` | Rendering, visuals, quizzes, progress |
 
 No build step and no dependencies. The Python snippets in the lessons were run end to end
