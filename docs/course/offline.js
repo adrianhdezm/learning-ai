@@ -13,6 +13,9 @@
       { id: "course", title: T("This course", "Este curso"),
         what: T("Download the repository as ZIP (Code → Download ZIP) and open docs/course/index.html: the whole course works without internet.", "Descarga el repositorio como ZIP (Code → Download ZIP) y abre docs/course/index.html: todo el curso funciona sin internet."),
         mb: { win: 1, mac: 1, linux: 1 } },
+      { id: "account", title: T("GitHub account", "Cuenta de GitHub"),
+        what: T("Not a download: create it, turn on two-factor authentication and copy your private noreply email at your first good connection (module “Create the repository”, Intermediate level).", "No es una descarga: créala, activa la autenticación en dos pasos y copia tu email privado noreply en tu primera buena conexión (módulo “Crea el repositorio”, nivel Intermedio)."),
+        label: T("online · 15 min", "en línea · 15 min"), mb: { win: null, mac: null, linux: null } },
       { id: "git", title: T("Git installer", "Instalador de Git"),
         what: { win: T("Git for Windows, “64-bit Git for Windows Setup”, from git-scm.com/download/win (about 65 MB, includes Git LFS).", "Git for Windows, “64-bit Git for Windows Setup”, desde git-scm.com/download/win (unos 65 MB, incluye Git LFS)."),
                 mac: T("“Command Line Tools for Xcode” .dmg from developer.apple.com/download (free Apple ID; large, download it where the connection is good), plus the macOS zip of Git LFS from git-lfs.com, unzipped.", "El .dmg “Command Line Tools for Xcode” desde developer.apple.com/download (Apple ID gratuito; es grande, descárgalo donde la conexión sea buena), más el zip de Git LFS para macOS desde git-lfs.com, descomprimido."),
@@ -104,17 +107,17 @@ git --version`,
         ]
       },
       "repo-intermediate": {
-        note: T("GitHub needs internet; Git does not. Commit offline all week and push everything in one go when you reach a connection. Between computers without internet, carry the repository as a single file: a Git bundle.",
-                "GitHub necesita internet; Git no. Haz commits sin conexión toda la semana y sube todo de una vez cuando tengas conexión. Entre computadoras sin internet, lleva el repositorio en un solo archivo: un bundle de Git."),
+        note: T("GitHub needs internet; Git does not. Do steps 1–3 below (account, two-factor authentication, private email) at your first good connection: about 15 minutes. The GitHub CLI is optional; on Windows the first push signs you in through the browser. Then commit offline all week and push everything in one go when you reach a connection. Between computers without internet, carry the repository as a single file: a Git bundle.",
+                "GitHub necesita internet; Git no. Haz los pasos 1–3 de abajo (cuenta, autenticación en dos pasos, email privado) en tu primera buena conexión: unos 15 minutos. La CLI de GitHub es opcional; en Windows el primer push inicia sesión por el navegador. Luego haz commits sin conexión toda la semana y sube todo de una vez cuando tengas conexión. Entre computadoras sin internet, lleva el repositorio en un solo archivo: un bundle de Git."),
         steps: [
-          { t: T("Steps 1–2 below (.gitignore and commit) need no internet. Then pack the whole repository into one file on the USB drive.", "Los pasos 1–2 de abajo (.gitignore y commit) no necesitan internet. Después empaqueta todo el repositorio en un archivo en la USB."), k: "sh",
+          { t: T("Steps 5–6 below (.gitignore and commit) need no internet. Then pack the whole repository into one file on the USB drive.", "Los pasos 5–6 de abajo (.gitignore y commit) no necesitan internet. Después empaqueta todo el repositorio en un archivo en la USB."), k: "sh",
             code: { win: R`git bundle create E:\{{PROJ}}.bundle --all
 git bundle verify E:\{{PROJ}}.bundle`, unix: "git bundle create {{USB}}/{{PROJ}}.bundle --all\ngit bundle verify {{USB}}/{{PROJ}}.bundle" } },
           { t: T("On another computer, clone from the bundle.", "En otra computadora, clona desde el bundle."), k: "sh",
             code: { win: R`git clone E:\{{PROJ}}.bundle {{PROJ}}`, unix: "git clone {{USB}}/{{PROJ}}.bundle {{PROJ}}" } },
           { t: T("Bring a teammate's new commits from their bundle.", "Trae los commits nuevos de un compañero desde su bundle."), k: "sh",
             code: { win: R`git pull E:\{{PROJ}}.bundle main`, unix: "git pull {{USB}}/{{PROJ}}.bundle main" } },
-          { t: T("When you have internet: create the GitHub repository and push (steps 3–4 below). All offline commits go up together.", "Cuando tengas internet: crea el repositorio en GitHub y haz push (pasos 3–4 de abajo). Todos los commits hechos sin conexión suben juntos.") }
+          { t: T("When you have internet: create the GitHub repository and push (steps 7–8 below). All offline commits go up together.", "Cuando tengas internet: crea el repositorio en GitHub y haz push (pasos 7–8 de abajo). Todos los commits hechos sin conexión suben juntos.") }
         ]
       },
       "repo-advanced": {
