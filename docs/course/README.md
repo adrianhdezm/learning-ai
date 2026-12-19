@@ -91,5 +91,9 @@ Each lesson in `content.js` has `goal`, `learn`, `steps`, `tip` and `quiz`. Text
 (`{win, mac, linux}` or `{win, unix}`). These tokens are replaced for each student:
 `{{PATH}}` (project folder), `{{PROJ}}` (project name), `{{PKG}}` (Python package name), `{{BASE}}`.
 
+**After editing any `.css` or `.js` file, change the `?v=` value on its link in `index.html`** (for example
+`app.js?v=20261219c` → `app.js?v=20261220a`). GitHub Pages lets browsers cache these files for 10 minutes;
+without a new version a phone can load the new page with an old script and show broken or missing texts.
+
 Progress is stored under the key `ewai-course-v1` and lessons are identified as
 `<module id>-<level>`. Keep module ids stable so saved progress keeps working.

@@ -275,7 +275,7 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
 .resume .rbar{display:flex;align-items:center;gap:10px}
 .resume .rbar .meter{flex:1;width:auto}
 .resume .btn{justify-self:start;min-width:220px}
-.setup{display:block;padding:0;margin-top:12px}
+.setup{display:block;padding:0;margin-top:22px}
 .setup summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;cursor:pointer}
 .setup summary::-webkit-details-marker{display:none}
 .setup .st{display:grid;flex:1}
@@ -347,4 +347,21 @@ body.noscroll{overflow:hidden}
   .levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px}
   .levels button{flex-direction:row;min-height:44px;gap:8px;font-size:14.5px}
   .mhead{gap:12px}
+}
+
+/* connection choice on the first screen (phones), save button, form spacing */
+.netcard .lab{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+.netopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.netopts button{display:grid;gap:2px;text-align:left;border:1px solid #ffffff40;background:#ffffff0d;color:var(--on-sea);border-radius:12px;padding:10px 12px;min-height:64px}
+.netopts button b{font-size:16px}
+.netopts button span{font-size:13.5px;line-height:1.3;color:var(--on-sea-mut)}
+.netopts button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#10242a}
+.netopts button[aria-pressed=true] span{color:#3d3a2a}
+.setup + .resume{margin-top:14px}
+.setup form{gap:18px}
+.setup label,.setup .lab{margin-bottom:8px}
+.setup .btn{background:var(--sun);color:#10242a;border-color:var(--sun);min-width:140px}
+.netbadge{font-style:normal;font-weight:700;color:var(--acc)}
+@media(max-width:600px){
+  header .netbox{display:none}
 }

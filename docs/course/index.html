@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261219d">
 </head>
 <body>
 
@@ -37,10 +37,16 @@
     <div class="intro">
       <h1 data-i="heroTitle">Construye una IA que detecte el tiempo extremo</h1>
       <p class="lead" data-i="heroLead">Un proyecto guiado en 11 módulos y 4 niveles, desde tu primer repositorio hasta entregar un modelo probado con su ficha. Elige tu sistema y tu carpeta: cada comando se adapta a ti, y tu progreso se guarda en este navegador.</p>
-      <div class="resume" id="resume"></div>
       <details class="setup" id="setupBox">
         <summary><span class="st"><b data-i="setupTitle">Tu configuración</b><span class="small" id="setupSum"></span></span><span class="chev" aria-hidden="true"></span></summary>
       <form id="setup" autocomplete="off">
+        <div class="netcard" role="group" aria-labelledby="netQ">
+        <span class="lab" id="netQ" data-i="netQ">¿Cómo es tu conexión a internet?</span>
+        <div class="netopts">
+          <button type="button" data-net="online" aria-pressed="true"><b data-i="online">Buena</b><span data-i="onlineHint">Instalo todo desde internet</span></button>
+          <button type="button" data-net="limited" aria-pressed="false"><b data-i="limited">Limitada</b><span data-i="limitedHint">Descargo una vez y uso un kit USB</span></button>
+        </div>
+      </div>
         <div>
           <span class="lab" id="osLbl" data-i="os">Tu sistema operativo</span>
           <div class="seg" role="group" aria-labelledby="osLbl" id="osSeg">
@@ -72,10 +78,11 @@
           <p class="hint" data-i="baseHint">El navegador no puede leer tu disco, así que pega aquí la ruta. Para copiar la ruta de una carpeta, mira “Entiende tu entorno”, nivel Básico.</p>
         </div>
         <div class="actions" style="margin-top:0">
-          <button class="btn" type="submit" id="goBtn" data-i="save">Guardar</button>
+          <button class="btn" type="submit" id="goBtn">Guardar y empezar</button>
         </div>
       </form>
       </details>
+      <div class="resume" id="resume"></div>
     </div>
     <div class="pic">
       <div id="radar"></div>
@@ -149,8 +156,8 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="content.js"></script>
-<script src="offline.js"></script>
-<script src="app.js"></script>
+<script src="content.js?v=20261219d"></script>
+<script src="offline.js?v=20261219d"></script>
+<script src="app.js?v=20261219d"></script>
 </body>
 </html>
