@@ -16,7 +16,11 @@
       baseHint: "Browsers cannot read your disk, so paste the path here. To copy a folder's path, see “Understand your environment”, Basic level.",
       start: "Start where you left off", radarCap: "Illustration: a U-Net warning mask (white outlines) over an extreme rainfall field. Every outcome counts: detections, misses and false alarms.",
       briefTitle: "The AI's role in this project", briefLead: "Three deliverables. The modules under each one teach you how to produce it.",
-      routeTitle: "Your route", routeLead: "11 modules × 4 levels. Do every module at Basic level first, then come back for the next level, or go deep into one topic.",
+      routeTitle: "Your route", routeLead: "Four stages that follow the project. Each module has 4 levels: do every module at Basic first, then come back for the next level.",
+      setupTitle: "Your setup", save: "Save", setupSaved: "Setup saved", resumeStart: "Start here", resumeCont: "Continue where you left off", go: "Start", cont: "Continue",
+      modulesBtn: "Modules", close: "Close", moduleN: "Module {n} of 11", deliverable: "Deliverable",
+      stTools: "Set up your tools", stToolsText: "Repository, Git, uv, your computer and the libraries: the workshop that every later step uses.",
+      stBase: "Labelled historical base", stModel: "Architecture and training", stDeliver: "Tests and delivery",
       progTitle: "Your progress", progText: "Saved only in this browser. To continue on another computer, copy your progress code and load it there.",
       codeLbl: "Progress code", copyCode: "Copy progress code", loadCode: "Load code", reset: "Reset progress",
       confirm: "Delete all progress in this browser?", yes: "Yes, delete", no: "Cancel",
@@ -43,7 +47,11 @@
       baseHint: "El navegador no puede leer tu disco, así que pega aquí la ruta. Para copiar la ruta de una carpeta, mira “Entiende tu entorno”, nivel Básico.",
       start: "Continúa donde lo dejaste", radarCap: "Ilustración: una máscara de aviso de U-Net (contornos blancos) sobre un campo de lluvia extrema. Todo resultado cuenta: detecciones, escapes y falsas alarmas.",
       briefTitle: "El rol de la IA en este proyecto", briefLead: "Tres entregables. Los módulos de cada uno te enseñan a producirlo.",
-      routeTitle: "Tu ruta", routeLead: "11 módulos × 4 niveles. Haz primero todos los módulos en nivel Básico y vuelve después por el siguiente nivel, o profundiza en un tema.",
+      routeTitle: "Tu ruta", routeLead: "Cuatro etapas que siguen el proyecto. Cada módulo tiene 4 niveles: haz primero todos los módulos en Básico y vuelve después por el siguiente nivel.",
+      setupTitle: "Tu configuración", save: "Guardar", setupSaved: "Configuración guardada", resumeStart: "Empieza por aquí", resumeCont: "Sigue donde lo dejaste", go: "Empezar", cont: "Continuar",
+      modulesBtn: "Módulos", close: "Cerrar", moduleN: "Módulo {n} de 11", deliverable: "Entregable",
+      stTools: "Prepara tus herramientas", stToolsText: "Repositorio, Git, uv, tu computadora y las librerías: el taller que usa cada paso siguiente.",
+      stBase: "Base histórica etiquetada", stModel: "Arquitectura y entrenamiento", stDeliver: "Pruebas y entrega",
       progTitle: "Tu progreso", progText: "Se guarda solo en este navegador. Para seguir en otra computadora, copia tu código de progreso y cárgalo allí.",
       codeLbl: "Código de progreso", copyCode: "Copiar código de progreso", loadCode: "Cargar código", reset: "Reiniciar progreso",
       confirm: "¿Borrar todo el progreso de este navegador?", yes: "Sí, borrar", no: "Cancelar",
@@ -149,7 +157,7 @@
       if (c) cells += `<rect x="${x + 1}" y="${y + 1}" width="${cs - 2}" height="${cs - 2}" rx="3" fill="${c}"${v > 0.88 ? ' class="pulse"' : ""}/>`;
     }
     const lab = (x, y, txt, anchor = "start") => `<text x="${x}" y="${y}" fill="#f2fbfa" font-size="17" font-weight="700" text-anchor="${anchor}" paint-order="stroke" stroke="#06242b" stroke-width="5">${esc(txt)}</text>`;
-    return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("radarCap"))}">
+    return `<svg class="radar" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t("radarCap"))}">
       <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#3cc3d6" stop-opacity="0"/><stop offset="1" stop-color="#3cc3d6" stop-opacity=".35"/></linearGradient></defs>
       <rect width="${W}" height="${H}" fill="#06242b"/>
       <path d="M0 250 C60 230 70 190 120 200 S200 260 240 230 300 170 360 190 460 150 520 170 V400 H0Z" fill="#0b3139"/>
@@ -422,6 +430,16 @@
 
   /* ---------- rendering ---------- */
   const modIdx = () => Math.max(0, C.modules.findIndex((m) => m.id === S.mod));
+  /* The route: four stages that follow the project brief. This order drives the route, menus and Previous / Next. */
+  const STAGES = [
+    { key: "stTools", text: "stToolsText", mods: ["repo", "git", "uv", "env", "libs"] },
+    { key: "stBase", brief: 0, mods: ["logic", "data"] },
+    { key: "stModel", brief: 1, mods: ["arch", "train"] },
+    { key: "stDeliver", brief: 2, mods: ["test", "deliver"] }
+  ];
+  const ORDER = STAGES.flatMap((st) => st.mods);
+  const modById = (id) => C.modules.find((m) => m.id === id);
+  const modNum = (id) => t("moduleN").replace("{n}", ORDER.indexOf(id) + 1);
   const lessonKey = (m, l) => `${m}-${l}`;
   const doneCount = () => Object.keys(S.done).filter((k) => S.done[k]).length;
   const modDone = (m) => LV.filter((l) => S.done[lessonKey(m.id, l)]).length;
@@ -440,15 +458,28 @@
   }
   const setPath = () => { $("pathOut").textContent = fullPath(); };
 
-  function renderBrief() {
-    $("briefGrid").innerHTML = C.brief.map((b) => `<div class="task"><div class="ic">${icon(b.icon, 24)}</div><p>${esc(L(b.text))}</p><div class="links">${b.mods.map((id) => { const m = C.modules.find((x) => x.id === id); return `<button type="button" data-go="${id}">${esc(L(m.title))}</button>`; }).join("")}</div></div>`).join("");
+  /* where: "route" (with stage texts), "side" (desktop menu) or "sheet" (phone menu) */
+  const stagesHTML = (where) => STAGES.map((st) => `<section class="stage"><h3>${esc(t(st.key))}</h3>${where === "route" ? `<p class="small mut">${st.brief === undefined ? esc(t(st.text)) : `<b>${esc(t("deliverable"))}:</b> ${esc(L(C.brief[st.brief].text))}`}</p>` : ""}<ol class="mods">${st.mods.map((id) => {
+    const m = modById(id), n = modDone(m), cur = id === S.mod;
+    return `<li><button type="button" class="mrow${n === 4 ? " done" : ""}" data-go="${id}" aria-current="${cur}"><span class="ic">${icon(n === 4 ? "check" : m.icon, 18)}</span><span class="mt"><b>${esc(L(m.title))}</b><span class="pips" aria-hidden="true">${LV.map((l) => `<i class="${S.done[lessonKey(id, l)] ? "on" : ""}"></i>`).join("")}</span></span><span class="n">${n}/4</span></button></li>`;
+  }).join("")}</ol></section>`).join("");
+
+  function renderResume() {
+    const m = modById(S.mod), d = doneCount(), fresh = !d && S.mod === ORDER[0] && S.lvl === "basic";
+    $("resume").innerHTML = `<span class="small rl">${esc(t(fresh ? "resumeStart" : "resumeCont"))}</span>
+      <div class="rr"><span class="ic">${icon(m.icon, 24)}</span><span class="rt"><b>${esc(L(m.title))}</b><span class="small">${esc(t(S.lvl))} · ${esc(modNum(m.id))}</span></span></div>
+      <div class="rbar"><span class="meter"><i style="width:${(d / 44) * 100}%"></i></span><span class="small">${d}/44</span></div>
+      <button class="btn primary" type="button" data-resume>${esc(t(fresh ? "go" : "cont"))} →</button>`;
+    const os = ({ win: "Windows", mac: "macOS", linux: "Linux" })[S.os];
+    $("setupSum").textContent = `${os} · ${fullPath()} · Internet: ${t(limited() ? "limited" : "online")}`;
+    $("lbarTxt").innerHTML = `<b>${esc(L(m.title))}</b><span>${esc(modNum(m.id))} · ${esc(t(S.lvl))}</span>`;
   }
 
   function renderRoute() {
-    $("routeGrid").innerHTML = C.modules.map((m) => { const n = modDone(m); return `<button type="button" class="stop${n === 4 ? " done" : ""}" data-go="${m.id}" aria-current="${m.id === S.mod}"><span class="ic">${icon(m.icon, 22)}</span><strong>${esc(L(m.title))}</strong><span>${esc(L(m.sub))}</span><span class="pips" aria-label="${n}/4">${LV.map((l) => `<i class="${S.done[lessonKey(m.id, l)] ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("");
-    $("side").innerHTML = C.modules.map((m) => `<button type="button" data-go="${m.id}" aria-current="${m.id === S.mod}">${icon(m.icon, 18, m.id === S.mod ? "#f2fbfa" : "currentColor")}<span>${esc(L(m.title))}</span><span class="n">${modDone(m)}/4</span></button>`).join("");
-    const cur = $("side").querySelector('[aria-current="true"]'), side = $("side");
-    if (cur && side.scrollWidth > side.clientWidth) side.scrollLeft = cur.offsetLeft - (side.clientWidth - cur.clientWidth) / 2;
+    $("routeGrid").innerHTML = stagesHTML("route");
+    $("side").innerHTML = stagesHTML("side");
+    if (!$("sheet").hidden) $("sheetList").innerHTML = stagesHTML("sheet");
+    renderResume();
     const d = doneCount();
     $("meterTxt").textContent = `${d}/44`;
     $("meterBar").style.width = `${(d / 44) * 100}%`;
@@ -501,7 +532,7 @@
     const m = C.modules[modIdx()], lv = S.lvl, x = m.levels[lv], key = lessonKey(m.id, lv);
     const qa = S.quiz[key];
     const vz = VIZ[m.viz];
-    const flat = C.modules.flatMap((mm) => LV.map((l) => [mm.id, l]));
+    const flat = ORDER.flatMap((id) => LV.map((l) => [id, l]));
     const pos = flat.findIndex(([a, b]) => a === m.id && b === lv);
     const narrow = (lastNarrow = narrowNow());
     const vk = [m.id, lv, S.lang, S.os, S.proj, narrow].join("|");
@@ -540,7 +571,7 @@
     document.documentElement.classList.toggle("wrapcode", wrapOn());
     document.querySelectorAll("[data-wrap]").forEach((b) => b.setAttribute("aria-pressed", wrapOn()));
   };
-  function renderAll() { applyWrap(); applyUI(); setPath(); renderKit(); renderBrief(); renderRoute(); renderLesson(); }
+  function renderAll() { applyWrap(); applyUI(); setPath(); renderKit(); renderRoute(); renderLesson(); }
   const refresh = () => { save(); renderRoute(); renderLesson(); };
 
   function go(mod, lvl, scroll) {
@@ -550,7 +581,7 @@
     const h = `#${S.mod}-${S.lvl}`;
     if (location.hash !== h) history.replaceState(null, "", h);
     refresh();
-    if (scroll) $("lesson").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (scroll) $(narrowNow() ? "main" : "lesson").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   const fromHash = () => { const m = location.hash.slice(1).match(/^([a-z]+)(?:-([a-z]+))?$/); if (m && C.modules.some((x) => x.id === m[1])) { S.mod = m[1]; if (LV.includes(m[2])) S.lvl = m[2]; return true; } return false; };
 
@@ -560,6 +591,17 @@
   async function copyText(text, btn) {
     try { await navigator.clipboard.writeText(text); if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("copy"); }, 1500); } return true; }
     catch { toast(t("copyFail")); return false; }
+  }
+
+  function openSheet() {
+    $("sheetList").innerHTML = stagesHTML("sheet");
+    $("sheet").hidden = false; document.body.classList.add("noscroll");
+    $("sheet").querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" });
+    $("sheetClose").focus();
+  }
+  function closeSheet(refocus) {
+    $("sheet").hidden = true; document.body.classList.remove("noscroll");
+    if (refocus) $("menuBtn").focus();
   }
 
   /* ---------- events ---------- */
@@ -580,7 +622,8 @@
       if (v !== e.target.value) e.target.value = v;
       S.proj = v || "extreme-weather-ai"; setPath(); refresh();
     });
-    $("setup").addEventListener("submit", (e) => { e.preventDefault(); go(S.mod, S.lvl, true); });
+    $("setup").addEventListener("submit", (e) => { e.preventDefault(); S.setupSeen = true; save(); $("setupBox").open = false; toast(t("setupSaved")); renderResume(); });
+    $("setupBox").addEventListener("toggle", () => { if (!$("setupBox").open && !S.setupSeen) { S.setupSeen = true; save(); } });
     $("netSeg").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-net]"); if (!b || b.dataset.net === S.net) return;
       S.net = b.dataset.net; save(); renderAll();
@@ -590,8 +633,14 @@
     $("kitList").addEventListener("change", (e) => { const c = e.target.closest("[data-kit]"); if (!c) return; S.kit[c.dataset.kit] = c.checked; save(); renderKit(); });
 
     document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-resume]")) { go(S.mod, S.lvl, true); return; }
       const g = e.target.closest("[data-go]");
-      if (g) { const m = C.modules.find((x) => x.id === g.dataset.go); const next = LV.find((l) => !S.done[lessonKey(m.id, l)]) || "basic"; go(m.id, g.closest("#side") && m.id === S.mod ? S.lvl : next, true); return; }
+      if (g) {
+        const m = modById(g.dataset.go), next = LV.find((l) => !S.done[lessonKey(m.id, l)]) || "basic";
+        const fromMenu = g.closest("#side, #sheet");
+        if (g.closest("#sheet")) closeSheet(false);
+        go(m.id, fromMenu && m.id === S.mod ? S.lvl : next, true); return;
+      }
       const lv = e.target.closest("[data-lvl]"); if (lv) { go(S.mod, lv.dataset.lvl); return; }
       const cp = e.target.closest("[data-copy]"); if (cp) { copyText(RAW.get(cp.dataset.copy) ?? $("code" + cp.dataset.copy).textContent, cp); return; }
       if (e.target.closest("[data-wrap]")) { S.wrap = !wrapOn(); save(); applyWrap(); return; }
@@ -607,6 +656,12 @@
       if (i >= 0 && i < 4) { go(S.mod, LV[i]); document.querySelector(`[data-lvl="${LV[i]}"]`)?.focus(); }
     });
     addEventListener("hashchange", () => { if (fromHash()) refresh(); });
+    $("menuBtn").addEventListener("click", openSheet);
+    $("sheetClose").addEventListener("click", () => closeSheet(true));
+    $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(true); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(true); });
+    const setHH = () => document.documentElement.style.setProperty("--hh", `${document.querySelector("header.top").offsetHeight}px`);
+    setHH(); addEventListener("resize", setHH);
     let rz;
     addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (narrowNow() !== lastNarrow) renderLesson(); applyWrap(); }, 150); });
 
@@ -637,6 +692,7 @@
     S = Object.assign(defaults(), load(), hotData && hotData.S ? hotData.S : {});
     S.done ||= {}; S.quiz ||= {}; S.kit ||= {};
     fromHash();
+    $("setupBox").open = !S.setupSeen;
     bind();
     renderAll();
     window.claude?.hot?.snapshot?.(() => ({ S }));

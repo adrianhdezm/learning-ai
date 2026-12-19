@@ -66,7 +66,8 @@ header .seg button[aria-pressed=true]{color:#10242a}
 
 /* ---------- hero ---------- */
 .hero{background:var(--sea);color:var(--on-sea)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero .pic{padding-top:clamp(0px,2vw,24px)}
 .hero p.lead{font-size:18.5px;color:var(--on-sea-mut);max-width:60ch}
 .setup{background:#ffffff12;border:1px solid #ffffff26;border-radius:var(--r);padding:18px;display:grid;gap:14px;margin-top:20px}
 .setup label,.setup .lab{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
@@ -83,39 +84,12 @@ header .seg button[aria-pressed=true]{color:#10242a}
 .radar-cap{font-size:14px;color:var(--on-sea-mut);margin-top:8px}
 
 /* ---------- brief ---------- */
-.brief{background:var(--panel)}
-.brief .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.task{background:var(--bg);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
-.task .ic{width:46px;height:46px;border-radius:12px;background:var(--sea);display:grid;place-items:center}
-.task p{margin:0}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.links button{border:1px solid var(--line);background:var(--panel2);border-radius:20px;padding:4px 12px;min-height:36px;font-size:14px;font-weight:600}
-.links button:hover{border-color:var(--rain)}
 
 /* ---------- route ---------- */
-.route .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
-.stop{position:relative;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);padding:16px;display:grid;gap:8px;min-height:150px;transition:transform .2s,border-color .2s}
-.stop:hover{transform:translateY(-2px);border-color:var(--rain)}
-.stop[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
-.stop .ic{width:40px;height:40px;border-radius:10px;background:var(--sea);display:grid;place-items:center}
-.stop strong{font-family:var(--head);font-size:17px;line-height:1.2}
-.stop span{font-size:14px;color:var(--mut)}
-.pips{display:flex;gap:5px;margin-top:auto}
-.pips i{flex:1;height:7px;border-radius:5px;background:var(--line)}
-.pips i.on{background:var(--rain)}
-.stop.done .ic{background:var(--rain)}
 
 /* ---------- lesson ---------- */
 .lesson{background:var(--bg);border-top:1px solid var(--line)}
 .lesson .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-nav.side{display:grid;gap:4px}
-nav.side button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:10px;min-height:44px;font-size:15px}
-nav.side button:hover{background:var(--panel)}
-nav.side button[aria-current=true]{background:var(--sea);color:var(--on-sea)}
-nav.side .n{margin-left:auto;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-nav.side button[aria-current=true] .n{color:var(--on-sea-mut)}
-nav.side{position:relative}
-@media(min-width:901px){nav.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}}
 .mhead{display:flex;gap:16px;align-items:center;margin-bottom:10px}
 .mhead .ic{width:56px;height:56px;border-radius:14px;background:var(--sea);display:grid;place-items:center;flex:none}
 .mhead p{margin:0;color:var(--mut)}
@@ -221,13 +195,9 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
 /* responsive */
 @media(max-width:1000px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .brief .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){
   .lesson .wrap{grid-template-columns:minmax(0,1fr)}
-  nav.side{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
-  nav.side button{flex:none;border:1px solid var(--line)}
-  nav.side .n{display:none}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -237,10 +207,6 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
   .brand span{display:none}
   .trow{grid-template-columns:minmax(0,1fr)}
   .axis{margin-left:0}
-  .route .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .stop{min-height:0;padding:12px}
-  .stop span:not(.ic):not(.pips){display:none}
-  .stop strong{font-size:15px}
   table{font-size:13px}
 }
 
@@ -276,7 +242,6 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
 
 /* phones and touch screens */
 @media (pointer:coarse){
-  .links button,.presets button,.code .bar button,.seg button{min-height:44px}
 }
 @media(max-width:600px){
   .mhead .ic{width:44px;height:44px;border-radius:12px}
@@ -297,4 +262,89 @@ footer textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #
   .card>.actions [data-nav]{width:52px;padding:0}
   footer textarea{font-size:16px}
   .quiz{padding:14px}
+}
+
+/* ---------- first screen: resume card + folding setup ---------- */
+.resume{background:#ffffff12;border:1px solid #ffffff26;border-radius:var(--r);padding:16px;display:grid;gap:12px;margin-top:22px}
+.resume .rl{color:var(--on-sea-mut);font-weight:600}
+.resume .rr{display:flex;gap:12px;align-items:center}
+.resume .ic{width:48px;height:48px;border-radius:12px;background:#06242b;display:grid;place-items:center;flex:none}
+.resume .rt{display:grid}
+.resume .rt b{font-family:var(--head);font-size:21px;line-height:1.2}
+.resume .rt span{color:var(--on-sea-mut)}
+.resume .rbar{display:flex;align-items:center;gap:10px}
+.resume .rbar .meter{flex:1;width:auto}
+.resume .btn{justify-self:start;min-width:220px}
+.setup{display:block;padding:0;margin-top:12px}
+.setup summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;cursor:pointer}
+.setup summary::-webkit-details-marker{display:none}
+.setup .st{display:grid;flex:1}
+.setup .st span{color:var(--on-sea-mut);font-family:var(--mono);overflow-wrap:anywhere}
+.setup[open] .st span{display:none}
+.setup .chev{width:11px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;flex:none;transition:transform .2s}
+.setup[open] .chev{transform:rotate(-135deg);margin:4px 6px 0 0}
+.setup form{display:grid;gap:14px;padding:2px 16px 16px}
+
+/* ---------- route: stages with module rows ---------- */
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px;align-items:start}
+.stage{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stage h3{font-size:19px;margin:0 0 6px}
+.stage p{margin:0 0 12px;line-height:1.45}
+ol.mods{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mrow{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;min-height:56px}
+.mrow:hover{border-color:var(--rain)}
+.mrow[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.mrow .ic{width:36px;height:36px;border-radius:10px;background:var(--sea);display:grid;place-items:center}
+.mrow.done .ic{background:var(--rain)}
+.mrow .mt{display:grid;gap:6px}
+.mrow .mt b{font-weight:600;font-size:15px;line-height:1.25}
+.pips{display:flex;gap:4px;max-width:120px}
+.pips i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.pips i.on{background:var(--rain)}
+.mrow .n{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* desktop side menu, grouped by stage */
+nav.side{position:sticky;top:calc(var(--hh,64px) + 12px);max-height:calc(100vh - var(--hh,64px) - 24px);overflow:auto}
+nav.side .stage{background:none;border:0;padding:0;margin-bottom:10px}
+nav.side .stage h3{font-size:13px;font-family:inherit;font-weight:700;color:var(--mut);margin:8px 10px 4px}
+nav.side .mrow{border-color:transparent;background:transparent;min-height:44px;padding:5px 8px;grid-template-columns:30px minmax(0,1fr) auto}
+nav.side .mrow .ic{width:30px;height:30px;border-radius:8px}
+nav.side .mrow .pips{display:none}
+nav.side .mrow:hover{background:var(--panel)}
+nav.side .mrow[aria-current=true]{background:var(--sea);color:var(--on-sea);box-shadow:none}
+nav.side .mrow[aria-current=true] .n{color:var(--on-sea-mut)}
+
+/* phone lesson bar + module sheet */
+.lbar{display:none}
+.sheet{position:fixed;inset:0;z-index:50;background:#06181ccc;display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:1}
+.sheet-head h3{margin:0}
+.sheet .stage{background:none;border:0;padding:0;margin-bottom:16px}
+.sheet .stage h3{font-size:14px;font-family:inherit;font-weight:700;color:var(--mut)}
+body.noscroll{overflow:hidden}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.5}}
+.sheet-in{animation:sheetup .22s ease-out}
+
+@media(max-width:900px){
+  nav.side{display:none}
+  .lesson{padding-top:0}
+  .lesson .wrap{padding-top:18px}
+  .lbar{display:flex;position:sticky;top:var(--hh,64px);z-index:15;gap:12px;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(5vw,16px,env(safe-area-inset-left,0px)));padding:8px max(5vw,16px)}
+  .lbar .btn{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 14px;flex:none}
+  .lbar-t{display:grid;line-height:1.25;min-width:0}
+  .lbar-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbar-t span{font-size:13px;color:var(--mut)}
+  html{scroll-padding-top:calc(var(--hh,64px) + 72px)}
+}
+@media(max-width:600px){
+  .hero{padding-top:22px}
+  .hero p.lead{font-size:17px}
+  .hero .radar{height:180px}
+  .resume .btn{justify-self:stretch}
+  .stages{gap:12px}
+  .stage{padding:14px 12px}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px}
+  .levels button{flex-direction:row;min-height:44px;gap:8px;font-size:14.5px}
+  .mhead{gap:12px}
 }

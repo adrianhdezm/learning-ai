@@ -65,12 +65,25 @@ Every lesson has a goal, an explanation, numbered steps with code to copy, a tip
 ### How students use it
 
 1. Open <https://adrianhdezm.github.io/learning-ai/course/>. It starts in **Spanish (ES)**; **EN** is at the top right.
-2. It starts with **Windows** (PowerShell) commands; choose **macOS** (zsh) or **Linux** (bash) if needed.
-   Each student's choice is remembered on later visits.
-3. Type the folder where they keep projects (for example `C:\dev` or `~/projects`) and the project name.
-   Every path, command and Python package name in the lessons updates to match.
-4. Follow the route: every module at **Basic** first, then the next level. Mark each lesson as completed.
-5. To continue on another computer, use **Copy progress code** at the bottom of the page and
+2. On the first visit the **Tu configuración / Your setup** panel is open:
+   - Choose **Windows** (the default, PowerShell), **macOS** (zsh) or **Linux** (bash).
+   - Type the folder where projects are kept (for example `C:\dev` or `~/projects`) and the project name.
+     Every path, command and Python package name updates to match.
+   - **Guardar / Save** folds the panel into a one-line summary.
+3. The **Continue** card on the first screen always shows the next lesson (module, level, overall progress) and
+   opens it with one tap.
+4. **Tu ruta / Your route** groups the 11 modules into four stages that follow the project brief:
+   - *Set up your tools*: repository, Git, uv, environment, libraries
+   - *Labelled historical base*: understand the problem, get data
+   - *Architecture and training*: architecture, train
+   - *Tests and delivery*: test, deliver
+
+   Each stage states its deliverable, and each module shows its four levels as progress pips.
+   Previous / Next follow this order.
+5. Inside a lesson, desktop shows the route as a side menu. On phones, a bar under the header shows
+   "Módulo n de 11 · level" and a **Módulos** button that opens the route, and a bottom bar holds
+   Previous / Mark as completed / Next.
+6. To continue on another computer, use **Copy progress code** at the bottom of the page and
    **Load code** on the other computer.
 
 ### Limited internet mode
